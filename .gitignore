@@ -1,0 +1,5 @@
+# Binary hasil compile
+/v1
+/a.out
+*.o
+*.exe
