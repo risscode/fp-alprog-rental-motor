@@ -9,14 +9,16 @@ dan laporan. Data yang sama ditampilkan dalam lima views ala
 Notion: Dashboard, Kalender, Agenda, Board, dan Tabel.
 
 Dibangun hanya dengan materi dasar: array paralel, fungsi,
-perulangan, dan percabangan. Satu file: `v1.cpp`.
-Data hidup selama program berjalan (tanpa database/file).
+perulangan, dan percabangan. Satu file utama: `main.cpp`.
+`v1.cpp` adalah versi lama dengan UI dan fitur yang sama,
+disimpan sebagai pembanding. Data hidup selama program berjalan
+(tanpa database/file).
 
 ## Compile dan jalankan
 
 ```sh
-g++ -std=c++17 -O2 -Wall -Wextra -o v1 v1.cpp
-./v1
+g++ -std=c++17 -O2 -Wall -Wextra -o main main.cpp
+./main
 ```
 
 Menu: 1 Dashboard, 2 Kalender, 3 Agenda, 4 Board Armada,
