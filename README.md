@@ -3,11 +3,6 @@
 Final Project Algoritma dan Pemrograman — Kelompok 5 IF01
 Universitas Amikom Yogyakarta.
 
-Program CLI C++ untuk mengelola rental motor: daftar armada,
-penyewaan, pengembalian, diskon lama sewa, denda keterlambatan,
-dan laporan. Data yang sama ditampilkan dalam lima views ala
-Notion: Dashboard, Kalender, Agenda, Board, dan Tabel.
-
 Dibangun hanya dengan materi dasar: array paralel, fungsi,
 perulangan, dan percabangan. Satu file utama: `main.cpp`.
 `v1.cpp` adalah versi lama dengan UI dan fitur yang sama,
