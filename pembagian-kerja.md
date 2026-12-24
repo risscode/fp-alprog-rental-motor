@@ -1,252 +1,252 @@
-# Pembagian Menjelaskan Kode Final Project Alprog — Kelompok 5 IF01
+# Pembagian Kerja Kelompok 5 — Final Project Alprog
 
-Sistem Penyewaan Motor (C++ CLI). Deadline: **Jumat, 8 Januari 2027, 13.20 WIB**.
+Program: Sistem Penyewaan Motor (`main.cpp`)
+Deadline: Jumat, 8 Januari 2027, 13.20 WIB
 
-## Cara kerja kelompok
+Kode yang ada dipakai apa adanya. Pembagian ini adalah pembagian
+**menjelaskan kode**, bukan membangun ulang dari nol. Tiap orang wajib
+paham bagiannya dan siap menjawab pertanyaan dosen tentang bagian itu.
 
-Kode `main.cpp` di repo ini **dipakai apa adanya** sebagai kode kelompok.
-Tidak ada yang membangun ulang dari nol. Pembagiannya adalah pembagian
-**menjelaskan kode**: tiap orang bertanggung jawab memahami bagiannya,
-menjelaskannya saat presentasi, dan menjawab pertanyaan dosen tentang
-bagian itu. Semua orang tetap wajib tahu gambaran besar programnya.
+Menu program:
 
-Data program awalnya kosong. Motor dan transaksi diisi lokal saat program
-berjalan lewat menu Tambah Motor dan Sewa Motor, dan tanggal hari ini
-diisi sekali di awal program. Jadi saat demo, urutannya: isi tanggal hari
-ini, tambah motor, sewa motor, lalu tunjukkan Dashboard, Kalender, Agenda,
-Board, Tabel, dan Laporan yang terisi dari data itu.
+1. Dashboard
+2. Tabel Armada
+3. Sewa Motor
+4. Kembalikan Motor
+5. Tambah Motor
+6. Laporan
+0. Keluar
 
-Nama anggota diisi sendiri di tabel ini:
+Data awal kosong dari kode. Data motor dan transaksi diisi lokal saat
+program berjalan, lewat menu Tambah Motor dan Sewa Motor. Tanggal hari
+ini diinput sekali di awal program. Setiap membuka menu, layar otomatis
+dibersihkan dulu.
 
-| Bagian | Nama |
-|---|---|
-| Orang 1 | |
-| Orang 2 | |
-| Orang 3 | |
-| Orang 4 | |
-| Orang 5 | |
+| Orang | Nama | Bagian kode | Bagian laporan |
+|---|---|---|---|
+| 1 |  | Fondasi, data array, fungsi bantu, judul, menu utama, input tanggal | Pendahuluan dan latar belakang |
+| 2 |  | Dashboard | Perancangan dan flowchart |
+| 3 |  | Tabel Armada | Implementasi Dashboard dan Tabel |
+| 4 |  | Sewa Motor | Implementasi Sewa, Kembali, Tambah, Laporan |
+| 5 |  | Kembalikan, Tambah Motor, Laporan | Pengujian, kesimpulan, merapikan gabungan laporan |
 
-## Ringkasan pembagian
+Pembagian isi laporan ini menyesuaikan format resmi dari Pak Majid.
+Kalau format resminya beda, isi yang sama tinggal dipindah ke bab
+yang sesuai.
 
-| Bagian | Kode yang dijelaskan | Bagian laporan |
-|---|---|---|
-| Orang 1 | Fondasi: data, fungsi bantu, menu utama | Pendahuluan dan latar belakang |
-| Orang 2 | Dashboard + Kalender | Perancangan dan flowchart |
-| Orang 3 | Agenda + Board Armada | Implementasi Dashboard, Kalender, Agenda, Board |
-| Orang 4 | Tabel Armada + Sewa Motor | Implementasi Tabel, Sewa, Kembali, Tambah, Laporan |
-| Orang 5 | Kembalikan + Tambah Motor + Laporan | Pengujian, kesimpulan, merapikan gabungan laporan |
+---
 
-## Rincian per orang
+## Orang 1 — Fondasi dan Menu Utama
 
-### Orang 1 — Fondasi dan menu utama
+Nama:
 
-Fungsi yang dijelaskan:
+Fungsi dan bagian yang dijelaskan:
 
-- Data: array paralel motor (`namaMotor`, `platMotor`, `tarifMotor`,
-  `statusMotor`, `jumlahMotor`) dan array paralel transaksi
-  (`namaPenyewa`, `motorDisewa`, `lamaSewa`, tanggal sewa dan kembali,
-  `totalBayar`, `denda`, `masihAktif`, `jumlahTransaksi`), plus
-  `namaBulan`, `hariDalamBulan`, dan tanggal hari ini
-  (`hariIni`, `bulanIni`, `tahunIni`). Awalnya semua kosong,
-  `jumlahMotor` dan `jumlahTransaksi` mulai dari 0.
-- `bacaTeks` — membaca satu baris ketikan.
-- `bacaAngka` — membaca angka, hasil -1 kalau bukan angka.
-- `rupiah` — mengubah 100000 menjadi Rp100.000.
-- `hurufKecil` — mengubah huruf besar jadi kecil untuk pencarian.
-- `bersihkanLayar` — membersihkan layar tiap membuka menu
-  (`system("clear")` di Linux, `system("cls")` di Windows).
-- `garis`, `judulLayar`, `tampilJudul` — garis pembatas, judul tiap layar,
-  dan judul besar ASCII di menu utama.
-- `main` — input tanggal hari ini dengan validasi, lalu perulangan menu
-  1–9 dan 0 keluar, dengan `switch`.
+- Data array paralel motor dan transaksi, `jumlahMotor`, `jumlahTransaksi`
+- `bacaTeks()`, `bacaAngka()`
+- `rupiah()`, `hurufKecil()`
+- `bersihkanLayar()`, `garis()`, `judulLayar()`, `tampilJudul()`
+- `jumlahHari()`
+- `main()`: input tanggal hari ini dan perulangan menu utama
 
-Alur penjelasan: mulai dari kenapa data disimpan di array paralel
-(indeks yang sama = motor yang sama), kenapa data awal kosong dan diisi
-saat program berjalan, lalu fungsi bantu satu per satu, terakhir alur
-`main` dari input tanggal sampai menu berputar.
+Alur penjelasan:
+
+1. Data disimpan di array paralel. Indeks yang sama berarti motor atau
+   transaksi yang sama, contohnya `namaMotor[0]`, `platMotor[0]`, dan
+   `tarifMotor[0]` adalah motor pertama.
+2. Data awal sengaja kosong. `jumlahMotor` dan `jumlahTransaksi` mulai
+   dari 0, isinya bertambah saat program berjalan.
+3. `bacaAngka()` membaca ketikan sebagai teks lalu mengubahnya jadi
+   angka per karakter. Kalau ada huruf, hasilnya -1 dan program tidak
+   crash.
+4. `bersihkanLayar()` memakai `system("cls")` di Windows dan
+   `system("clear")` di Linux, dipilih otomatis oleh `#ifdef _WIN32`
+   saat compile.
+5. `main()` meminta tanggal hari ini sekali di awal dengan validasi,
+   lalu berputar di menu memakai perulangan `while` dan percabangan
+   `switch` sampai pengguna memilih 0.
 
 Materi yang ditunjukkan: array, fungsi, perulangan, percabangan.
 
 Pertanyaan dosen yang mungkin muncul:
 
-- Kenapa tidak pakai struct? Jawaban: materi semester ini fungsi, array,
-  perulangan, percabangan; array paralel cukup dan tiap kolom data
-  terlihat jelas.
-- Apa yang terjadi kalau menu diisi huruf? `bacaAngka` mengembalikan -1,
-  `switch` masuk ke `default`, program tidak crash.
-- Kenapa tanggal hari ini diinput, tidak otomatis? Supaya kode tetap
-  sederhana dan tanggal demo bisa diatur; validasinya mengecek tanggal
-  tidak melebihi jumlah hari di bulan itu.
-- Data hilang kalau program ditutup? Iya, data hanya di memori selama
-  program berjalan, itu batasan programnya.
+- Kenapa tidak pakai struct? Materi semester ini array dan fungsi, jadi
+  data satu motor disimpan di beberapa array dengan indeks yang sama.
+- Kenapa data awal kosong? Supaya program benar-benar dipakai dari nol,
+  data diisi lewat menu Tambah Motor dan Sewa Motor.
+- Kalau pengguna mengetik huruf di menu? `bacaAngka()` mengembalikan
+  -1, masuk ke pilihan tidak valid, program tetap jalan.
+- Kapasitas datanya berapa? 50 motor dan 100 transaksi, dibatasi
+  ukuran array.
 
-Laporan: pendahuluan dan latar belakang — masalah penyewaan motor manual,
-tujuan program, dan batasan program (data hanya selama program berjalan).
+Bagian laporan: pendahuluan dan latar belakang.
 
-### Orang 2 — Dashboard dan Kalender
+---
 
-Fungsi yang dijelaskan:
+## Orang 2 — Dashboard
 
-- `hitungStatus` — menghitung motor per status.
-- `hitungPemasukan` — total uang masuk dari sewa dan denda.
-- `jumlahHari` — banyak hari dalam satu bulan, termasuk Februari kabisat.
-- `hitungTanggalKembali` — tanggal sewa ditambah lama sewa, disimpan ke array.
-- `tanggalSingkat` — tanggal ditulis seperti "27 Des 2026".
-- `kodeTanggal` — satu angka untuk membandingkan tanggal.
-- `tampilDashboard` — kotak ringkasan armada, agenda hari ini, jadwal
-  kembali terdekat, dan batang ketersediaan. Saat data kosong angkanya 0
-  dan ada pesan untuk mengisi lewat menu Tambah Motor.
-- `penandaTanggal` — penanda acara di kalender (`*` sewa, `<` kembali).
-- `tampilKalender` — grid kalender satu bulan (array dua dimensi `[6][7]`),
-  tombol `n` untuk bulan berikutnya, `0` untuk kembali.
-
-Alur penjelasan: Dashboard dulu (semua angka dihitung ulang dari array
-tiap dibuka, tidak disimpan terpisah), lalu cara mengurutkan jadwal
-kembali, terakhir Kalender: cara menghitung hari pertama bulan dari patokan
-1 Januari 2026 hari Kamis, dan cara mengisi grid `[6][7]`.
-
-Materi yang ditunjukkan: fungsi, array (termasuk array dua dimensi),
-perulangan bersarang, percabangan, bubble sort untuk jadwal kembali terdekat.
-
-Pertanyaan dosen yang mungkin muncul:
-
-- Batang ketersediaan dihitung bagaimana? Jumlah per status dikali 20
-  dibagi total motor; kalau totalnya 0, isinya 0 supaya tidak membagi nol.
-- Kenapa jadwal kembali diurutkan pakai array indeks? Supaya data transaksi
-  aslinya tidak berubah urutannya, yang ditukar hanya nomornya.
-- Hari pertama bulan dihitung dari mana? Dari patokan 1 Januari 2026 hari
-  Kamis, ditambah hari tahun-tahun dan bulan-bulan sebelumnya, lalu
-  dimodulo 7.
-- Tanggal kembali melewati akhir bulan bagaimana? `hitungTanggalKembali`
-  mengurangi jumlah hari bulan itu dan pindah bulan, berulang sampai pas.
-
-Laporan: perancangan dan flowchart — struktur menu, rancangan data array
-paralel, dan flowchart alur program.
-
-### Orang 3 — Agenda dan Board Armada
+Nama:
 
 Fungsi yang dijelaskan:
 
-- `cariTransaksiAktif` — mencari transaksi aktif untuk satu motor
-  (linear search).
-- `tampilAgenda` — daftar transaksi aktif urut tanggal kembali terdekat.
-  Saat kosong menampilkan pesan belum ada transaksi aktif.
-- `tampilBoard` — tiga kolom Tersedia, Disewa, Servis berisi kartu nama
-  motor dan keterangan kecilnya. Saat data kosong menampilkan pesan untuk
-  mengisi lewat menu Tambah Motor.
+- `hitungStatus()`, `hitungPemasukan()`
+- `tanggalSingkat()`, `kodeTanggal()`
+- `tampilDashboard()`
 
-Alur penjelasan: Agenda adalah transaksi aktif yang dikumpulkan lalu
-diurutkan tanggal kembalinya; Board adalah motor yang sama dikelompokkan
-per status jadi tiga kolom, barisnya mengikuti kolom terbanyak.
+Alur penjelasan:
+
+1. Kotak ringkasan menghitung total motor dan jumlah per status memakai
+   perulangan di `hitungStatus()`.
+2. Total pemasukan dijumlahkan dari semua transaksi, sewa ditambah
+   denda, di `hitungPemasukan()`.
+3. Jadwal hari ini menyaring transaksi yang tanggal sewa atau tanggal
+   kembalinya sama dengan tanggal hari ini.
+4. Jadwal kembali terdekat mengumpulkan transaksi aktif lalu
+   mengurutkannya dari tanggal kembali paling dekat memakai bubble sort.
+   Tanggal dibandingkan sebagai satu angka lewat `kodeTanggal()`,
+   contohnya 27 Desember 2026 menjadi 20261227.
+5. Batang ketersediaan menggambar tanda `#` sebanding jumlah motor per
+   status. Kalau belum ada motor, batang 0 dari 0 dan tidak membagi nol.
 
 Materi yang ditunjukkan: fungsi, array, perulangan, percabangan,
-linear search, bubble sort.
+bubble sort.
 
 Pertanyaan dosen yang mungkin muncul:
 
-- Kenapa Agenda hanya transaksi aktif? Karena yang sudah selesai tidak
-  perlu dijadwalkan lagi; riwayat lengkapnya ada di Laporan.
-- Board tahu motor ini disewa siapa dari mana? `cariTransaksiAktif`
-  mencari transaksi aktif yang nomor motornya sama.
-- Kalau satu kolom kosong bagaimana? Kolomnya tetap tampil dengan angka 0,
-  barisnya mengikuti kolom yang paling banyak isinya.
-- Status Servis isinya dari mana? Statusnya disiapkan di data dan kolomnya
-  ada, tapi menu untuk mengubah motor jadi Servis belum dibuat.
+- Kenapa tanggal diubah jadi satu angka? Supaya gampang dibandingkan,
+  angka yang lebih besar berarti tanggal yang lebih akhir.
+- Kalau data masih kosong? Semua angka 0 dan ada pesan untuk mengisi
+  lewat menu Tambah Motor.
+- Status Servis kok selalu 0? Kolomnya disiapkan, tapi belum ada menu
+  yang mengubah motor menjadi Servis.
 
-Laporan: implementasi Dashboard, Kalender, Agenda, dan Board — penjelasan
-cara kerja empat tampilan itu beserta potongan kode pentingnya.
+Bagian laporan: perancangan dan flowchart.
 
-### Orang 4 — Tabel Armada dan Sewa Motor
+---
+
+## Orang 3 — Tabel Armada
+
+Nama:
 
 Fungsi yang dijelaskan:
 
-- `gambarTabel` — tabel semua motor: ID, nama, plat, tarif, status,
-  penyewa, tanggal kembali. Mendukung kata kunci pencarian dan urutan
-  tarif termurah. Saat data kosong menampilkan pesan untuk mengisi lewat
-  menu Tambah Motor.
-- `tampilTabel` — menu kecil di bawah tabel: cari nama, urutkan tarif,
-  tampilkan semua, kembali.
-- `persenDiskon` — diskon 5% untuk sewa 3 hari atau lebih, 10% untuk
-  7 hari atau lebih.
-- `sewaMotor` — pilih motor tersedia, isi penyewa dan lama sewa, tanggal
-  mulai memakai tanggal hari ini, lalu keluar struknya. Kalau belum ada
-  motor tersedia, diarahkan ke menu Tambah Motor; motor yang sedang
-  disewa atau servis ditolak.
+- `cariTransaksiAktif()`
+- `gambarTabel()`, `tampilTabel()`
 
-Alur penjelasan: Tabel menampilkan data apa adanya dengan pencarian dan
-pengurutan di atasnya; Sewa adalah alur tanya-jawab lurus yang mengubah
-status motor jadi Disewa dan menambah satu transaksi baru.
+Alur penjelasan:
 
-Materi yang ditunjukkan: fungsi, array, perulangan, percabangan,
-linear search (pencarian nama), bubble sort (urut tarif).
+1. Tabel menampilkan semua motor: ID, nama, plat, tarif, status,
+   penyewa, dan tanggal kembali. Penyewa dan tanggal kembali diambil
+   dari transaksi aktif motor itu lewat `cariTransaksiAktif()`.
+2. Cari nama memakai linear search. Nama motor dan kata kunci sama-sama
+   diubah jadi huruf kecil dulu, lalu dicek apakah nama mengandung kata
+   kunci, jadi mencari "beat" tetap ketemu "Honda Beat".
+3. Urutkan tarif memakai bubble sort pada array indeks. Yang ditukar
+   urutan tampilnya saja, data asli di array tidak berubah.
+4. Menu kecil di bawah tabel berputar memakai perulangan sampai
+   pengguna memilih 0 untuk kembali.
+
+Materi yang ditunjukkan: linear search, bubble sort, array,
+perulangan, percabangan, fungsi.
 
 Pertanyaan dosen yang mungkin muncul:
 
-- Pencarian nama kok tidak peduli huruf besar-kecil? Nama motor dan kata
-  kunci sama-sama diubah jadi huruf kecil dulu pakai `hurufKecil`.
-- Urut tarif mengubah data asli? Tidak, yang diurutkan array indeksnya,
-  data motor tetap di posisi semula.
-- Diskon dihitung dari apa? Subtotal tarif kali lama sewa, potongannya
-  persen sesuai lama sewa, totalnya subtotal dikurangi potongan.
-- Motor yang sama disewa dua kali bisa? Tidak, statusnya sudah Disewa
-  dan `sewaMotor` menolaknya.
+- Kenapa yang diurutkan array indeks, bukan datanya langsung? Supaya
+  data asli tidak berubah urutannya, ID motor tetap sama.
+- Pencarian huruf besar kecil berpengaruh? Tidak, dua-duanya diubah
+  jadi huruf kecil sebelum dibandingkan.
+- Kalau motor tidak ditemukan? Ada pesan "Motor tidak ditemukan" dan
+  jumlah yang ditampilkan 0.
 
-Laporan: implementasi Tabel, Sewa, Kembali, Tambah, dan Laporan —
-penjelasan cara kerja lima fitur itu beserta potongan kode pentingnya.
+Bagian laporan: implementasi Dashboard dan Tabel.
 
-### Orang 5 — Kembalikan, Tambah Motor, dan Laporan
+---
+
+## Orang 4 — Sewa Motor
+
+Nama:
 
 Fungsi yang dijelaskan:
 
-- `kembalikanMotor` — pilih transaksi aktif, isi hari telat, denda
-  Rp25.000 per hari dihitung otomatis, status motor kembali Tersedia.
-  Kalau belum ada transaksi aktif, ditolak dengan pesan.
-- `tambahMotor` — motor baru berstatus Tersedia, plat yang sudah terdaftar
-  ditolak. Ini pintu masuk data karena data awal kosong.
-- `tampilLaporan` — ringkasan angka armada dan transaksi, total pemasukan,
-  dan riwayat semua transaksi. Saat kosong angkanya 0 dan riwayatnya
-  menampilkan pesan belum ada transaksi.
+- `persenDiskon()`
+- `hitungTanggalKembali()`
+- `sewaMotor()`
 
-Alur penjelasan: Tambah Motor mengisi data dari kosong, Kembalikan
-menutup transaksi dan mengembalikan status motor, Laporan membaca semua
-data yang terkumpul jadi ringkasan dan riwayat.
+Alur penjelasan:
 
-Materi yang ditunjukkan: fungsi, array, perulangan, percabangan,
-linear search (cek plat kembar).
+1. Program menampilkan motor yang statusnya Tersedia. Kalau tidak ada,
+   pengguna diarahkan ke menu Tambah Motor.
+2. Nomor motor dicek: harus ada, tidak sedang disewa, dan tidak sedang
+   servis. Nama penyewa dan lama sewa juga divalidasi.
+3. Sewa selalu mulai hari ini, tanggalnya dari input di awal program.
+   Tanggal kembali dihitung `hitungTanggalKembali()` dengan menambah
+   lama sewa, lalu mengurangi jumlah hari bulan itu berulang kali
+   kalau melewati akhir bulan atau akhir tahun.
+4. Diskon dari `persenDiskon()`: sewa 3 hari atau lebih diskon 5%,
+   7 hari atau lebih diskon 10%.
+5. Transaksi disimpan ke array, status motor berubah jadi Disewa, lalu
+   struk sewa dicetak.
+
+Materi yang ditunjukkan: percabangan, perulangan, array, fungsi.
 
 Pertanyaan dosen yang mungkin muncul:
 
-- Plat kembar dicek bagaimana? Linear search membandingkan plat baru
-  dengan semua plat yang sudah ada, huruf besar-kecil diabaikan.
-- Denda dihitung dari apa? Hari telat yang diisi pengguna dikali
-  Rp25.000, lalu ditambahkan ke total pemasukan di Laporan.
-- Transaksi selesai dihapus? Tidak, `masihAktif` diubah jadi false supaya
-  riwayatnya tetap ada di Laporan.
-- Total pemasukan cocok dari mana? Semua `totalBayar` ditambah semua
-  `denda`, dihitung ulang tiap Laporan dibuka.
+- Sewa 3 hari tarif Rp100.000 totalnya berapa? Subtotal Rp300.000,
+  diskon 5% jadi Rp285.000.
+- Motor yang sedang disewa bisa disewa lagi? Tidak, ditolak karena
+  statusnya Disewa.
+- Tanggal kembali kalau melewati akhir bulan? Dihitung dengan
+  perulangan mengurangi hari dalam bulan sampai tanggalnya valid,
+  termasuk Februari tahun kabisat.
 
-Laporan: pengujian, kesimpulan, dan merapikan gabungan laporan — tabel
-hasil uji tiap fitur, kesimpulan, lalu menggabungkan tulisan kelima orang
-jadi satu dokumen yang rapi dan seragam.
+Bagian laporan: implementasi Sewa, Kembali, Tambah, dan Laporan.
 
-Catatan laporan: pembagian isi di atas adalah pembagian umum. Susunan bab
-akhirnya **menyesuaikan format resmi dari Pak Majid**, jadi sebelum menulis,
-cocokkan dulu bab-babnya dengan format resmi itu.
+---
 
-## Aturan kelompok
+## Orang 5 — Kembalikan, Tambah Motor, dan Laporan
 
-1. Kode `main.cpp` dipakai apa adanya. Kalau ada yang diubah, sepakati dulu
-   berlima dan semua orang tahu perubahannya, supaya tidak ada yang
-   menjelaskan kode versi lama.
-2. Tiap orang wajib bisa menjalankan demo bagiannya sendiri dari data
-   kosong: isi tanggal hari ini, tambah motor, sewa, lalu tunjukkan
-   tampilannya.
-3. Sebelum presentasi, latihan sekali alur penuh: Dashboard, Kalender,
-   Agenda, Board, Tabel (cari dan urut), Tambah Motor, Sewa, Kembalikan,
-   Laporan, keluar. Compile dengan
-   `g++ -std=c++17 -Wall -Wextra -o main main.cpp`, tidak ada warning,
-   tidak ada crash.
-4. Layar bersih setiap membuka menu apa pun, termasuk balik ke menu utama,
-   dan struk atau hasil tidak hilang sebelum dibaca.
-5. Semua bagian penjelasan dan laporan siap sebelum deadline
-   **Jumat, 8 Januari 2027, 13.20 WIB**.
+Nama:
+
+Fungsi yang dijelaskan:
+
+- `kembalikanMotor()`
+- `tambahMotor()`
+- `tampilLaporan()`
+
+Alur penjelasan:
+
+1. Kembalikan Motor menampilkan transaksi yang masih aktif. Pengguna
+   memilih nomor transaksi dan mengisi telat berapa hari. Denda
+   Rp25.000 per hari telat, status motor kembali Tersedia, transaksi
+   ditandai selesai.
+2. Tambah Motor meminta nama, plat, dan tarif dengan validasi. Plat
+   tidak boleh sama dengan yang sudah terdaftar, dicek memakai
+   perulangan dan perbandingan huruf kecil. Motor baru langsung
+   berstatus Tersedia dan `jumlahMotor` bertambah satu.
+3. Laporan merangkum jumlah motor per status, jumlah transaksi aktif
+   dan selesai, total pemasukan, lalu riwayat semua transaksi.
+
+Materi yang ditunjukkan: perulangan, percabangan, array, fungsi.
+
+Pertanyaan dosen yang mungkin muncul:
+
+- Telat 2 hari dendanya berapa? 2 kali Rp25.000 sama dengan Rp50.000,
+  dan denda ikut masuk total pemasukan.
+- Plat yang sama bisa didaftarkan dua kali? Tidak, ditolak, dan
+  perbandingannya tidak peka huruf besar kecil.
+- Data tersimpan setelah program ditutup? Tidak, data hanya hidup di
+  memori selama program berjalan karena belum memakai file.
+
+Bagian laporan: pengujian, kesimpulan, dan merapikan gabungan laporan.
+
+---
+
+## Aturan bersama
+
+- Tiap orang membaca dan memahami bagiannya sebelum presentasi, dan
+  tetap membaca bagian lain secara umum supaya nyambung saat ditanya.
+- Latihan menjalankan program dari data kosong: tambah motor, sewa,
+  cek Dashboard dan Tabel, kembalikan dengan denda, cek Laporan.
+- Compile dan uji alur penuh sebelum kumpul:
+  `g++ -std=c++17 -O2 -Wall -Wextra -o main main.cpp` lalu `./main`
+- Deadline Jumat, 8 Januari 2027, 13.20 WIB.

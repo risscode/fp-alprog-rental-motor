@@ -205,7 +205,7 @@ int cariTransaksiAktif(int motor) {
 }
 
 // ---------- 1. Dashboard ----------
-// Ringkasan angka armada, agenda hari ini, dan jadwal kembali terdekat.
+// Ringkasan angka armada, jadwal hari ini, dan jadwal kembali terdekat.
 void tampilDashboard() {
     judulLayar("DASHBOARD");
     cout << "  Hari ini: " << hariIni << " " << namaBulan[bulanIni - 1] << " " << tahunIni << "\n\n";
@@ -218,23 +218,23 @@ void tampilDashboard() {
          << "| " << setw(17) << hitungStatus("Servis") << "|\n";
     cout << "  +------------------+------------------+------------------+------------------+\n";
     cout << "  Total pemasukan: " << rupiah(hitungPemasukan()) << "\n";
-    if (jumlahMotor == 0) cout << "  Belum ada data motor. Isi dulu lewat menu 8. Tambah Motor.\n";
+    if (jumlahMotor == 0) cout << "  Belum ada data motor. Isi dulu lewat menu 5. Tambah Motor.\n";
     cout << "\n";
 
-    cout << "  AGENDA HARI INI\n";
-    int adaAgenda = 0;
+    cout << "  JADWAL HARI INI\n";
+    int adaJadwal = 0;
     for (int i = 0; i < jumlahTransaksi; i++) {
         if (tglSewa[i] == hariIni && blnSewa[i] == bulanIni && thnSewa[i] == tahunIni) {
             cout << "  * SEWA BARU  " << namaMotor[motorDisewa[i]] << " -> " << namaPenyewa[i]
                  << " | " << lamaSewa[i] << " hari | " << rupiah(totalBayar[i]) << "\n";
-            adaAgenda++;
+            adaJadwal++;
         }
         if (masihAktif[i] && tglKembali[i] == hariIni && blnKembali[i] == bulanIni && thnKembali[i] == tahunIni) {
             cout << "  < KEMBALI    " << namaMotor[motorDisewa[i]] << " dari " << namaPenyewa[i] << "\n";
-            adaAgenda++;
+            adaJadwal++;
         }
     }
-    if (adaAgenda == 0) cout << "  (tidak ada jadwal hari ini)\n";
+    if (adaJadwal == 0) cout << "  (tidak ada jadwal hari ini)\n";
 
     cout << "\n  JADWAL KEMBALI TERDEKAT\n";
     // Urutkan transaksi aktif dari tanggal kembali paling dekat (bubble sort).
@@ -270,189 +270,7 @@ void tampilDashboard() {
     garis();
 }
 
-// ---------- 2. Kalender ----------
-// Grid satu bulan. [22] hari ini, (25) jadwal kembali,
-// * ada sewa baru, < ada pengembalian.
-
-// Penanda untuk satu tanggal, misalnya "* Beat" atau "< NMAX".
-string penandaTanggal(int tgl, int bln, int thn) {
-    for (int i = 0; i < jumlahTransaksi; i++) {
-        if (tglSewa[i] == tgl && blnSewa[i] == bln && thnSewa[i] == thn) {
-            return "* " + namaMotor[motorDisewa[i]];
-        }
-        if (masihAktif[i] && tglKembali[i] == tgl && blnKembali[i] == bln && thnKembali[i] == thn) {
-            return "< " + namaMotor[motorDisewa[i]];
-        }
-    }
-    return "";
-}
-
-void tampilKalender() {
-    int bln = bulanIni;
-    int thn = tahunIni;
-    string pilih = "";
-
-    while (pilih != "0") {
-        judulLayar("KALENDER / " + namaBulan[bln - 1] + " " + to_string(thn));
-
-        // 1 Januari 2026 adalah hari Kamis (0 Senin, 3 Kamis).
-        // Dari situ dihitung hari pertama bulan yang ditampilkan:
-        // tambah hari setahun penuh, lalu hari tiap bulan sebelumnya.
-        int hariPertama = 3;
-        for (int t = 2026; t < thn; t++) {
-            hariPertama = hariPertama + 365;
-            if (t % 4 == 0) hariPertama++; // tahun kabisat
-        }
-        for (int b = 1; b < bln; b++) hariPertama = hariPertama + jumlahHari(b, thn);
-        hariPertama = hariPertama % 7;
-
-        string namaHari[7] = {"Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"};
-        for (int h = 0; h < 7; h++) cout << "+------------";
-        cout << "+\n";
-        for (int h = 0; h < 7; h++) cout << "| " << left << setw(11) << namaHari[h];
-        cout << "|\n";
-        for (int h = 0; h < 7; h++) cout << "+------------";
-        cout << "+\n";
-
-        // Grid kalender 6 baris minggu, 7 kolom hari. Isi 0 artinya kosong.
-        int kalender[6][7] = {};
-        for (int tgl = 1; tgl <= jumlahHari(bln, thn); tgl++) {
-            int posisi = hariPertama + tgl - 1;
-            kalender[posisi / 7][posisi % 7] = tgl;
-        }
-
-        for (int minggu = 0; minggu < 6; minggu++) {
-            if (minggu > 0 && kalender[minggu][0] == 0) break;
-            // Baris pertama: angka tanggalnya
-            for (int h = 0; h < 7; h++) {
-                int tgl = kalender[minggu][h];
-                string isi = "";
-                if (tgl != 0) {
-                    isi = to_string(tgl);
-                    if (tgl == hariIni && bln == bulanIni && thn == tahunIni) isi = "[" + isi + "]";
-                }
-                cout << "| " << left << setw(11) << isi;
-            }
-            cout << "|\n";
-            // Baris kedua: penanda acaranya
-            for (int h = 0; h < 7; h++) {
-                int tgl = kalender[minggu][h];
-                string isi = "";
-                if (tgl != 0) isi = penandaTanggal(tgl, bln, thn);
-                cout << "| " << left << setw(11) << isi.substr(0, 11);
-            }
-            cout << "|\n";
-            for (int h = 0; h < 7; h++) cout << "+------------";
-            cout << "+\n";
-        }
-        cout << "  [ ] Hari ini   * Sewa baru   < Kembali\n";
-        pilih = bacaTeks("  [n] bulan berikut  [0] kembali : ");
-        if (pilih == "n") {
-            bln++;
-            if (bln > 12) { bln = 1; thn++; }
-        }
-    }
-}
-
-// ---------- 3. Agenda ----------
-// Daftar transaksi yang masih aktif, urut dari tanggal kembali paling dekat.
-void tampilAgenda() {
-    judulLayar("AGENDA");
-
-    // Kumpulkan nomor transaksi yang masih aktif.
-    int urutan[100];
-    int banyak = 0;
-    for (int i = 0; i < jumlahTransaksi; i++) {
-        if (masihAktif[i]) {
-            urutan[banyak] = i;
-            banyak++;
-        }
-    }
-    // Bubble sort berdasarkan tanggal kembali.
-    for (int i = 0; i < banyak - 1; i++) {
-        for (int j = 0; j < banyak - 1 - i; j++) {
-            int kiri = kodeTanggal(tglKembali[urutan[j]], blnKembali[urutan[j]], thnKembali[urutan[j]]);
-            int kanan = kodeTanggal(tglKembali[urutan[j + 1]], blnKembali[urutan[j + 1]], thnKembali[urutan[j + 1]]);
-            if (kiri > kanan) {
-                int simpan = urutan[j];
-                urutan[j] = urutan[j + 1];
-                urutan[j + 1] = simpan;
-            }
-        }
-    }
-
-    if (banyak == 0) cout << "  Belum ada transaksi aktif. Sewa dulu lewat menu 6. Sewa Motor.\n";
-    for (int x = 0; x < banyak; x++) {
-        int i = urutan[x];
-        cout << "  " << tanggalSingkat(tglKembali[i], blnKembali[i], thnKembali[i])
-             << "  < KEMBALI  " << namaMotor[motorDisewa[i]]
-             << " dari " << namaPenyewa[i]
-             << " | sewa " << lamaSewa[i] << " hari | " << rupiah(totalBayar[i]) << "\n";
-    }
-    garis();
-}
-
-// ---------- 4. Board Armada ----------
-// Tiga kolom: Tersedia, Disewa, Servis. Isinya nama motor per status.
-void tampilBoard() {
-    judulLayar("BOARD ARMADA");
-    if (jumlahMotor == 0) {
-        cout << "  Belum ada data motor. Isi dulu lewat menu 8. Tambah Motor.\n";
-        garis();
-        return;
-    }
-    string kolom[3] = {"Tersedia", "Disewa", "Servis"};
-
-    cout << "  ";
-    for (int k = 0; k < 3; k++) {
-        string judul = kolom[k] + " (" + to_string(hitungStatus(kolom[k])) + ")";
-        cout << left << setw(26) << judul;
-    }
-    cout << "\n  ";
-    for (int k = 0; k < 3; k++) cout << "+----------------------  ";
-    cout << "\n";
-
-    // Baris terbanyak di antara tiga kolom.
-    int barisTerbanyak = 0;
-    for (int k = 0; k < 3; k++) {
-        if (hitungStatus(kolom[k]) > barisTerbanyak) barisTerbanyak = hitungStatus(kolom[k]);
-    }
-
-    // Tiap baris berisi motor ke-baris dari tiap kolom.
-    // Baris pertama nama motor, baris kedua keterangan kecilnya.
-    for (int baris = 0; baris < barisTerbanyak; baris++) {
-        for (int lapis = 0; lapis < 2; lapis++) {
-            cout << "  ";
-            for (int k = 0; k < 3; k++) {
-                string isi = "";
-                int ke = 0;
-                for (int i = 0; i < jumlahMotor; i++) {
-                    if (statusMotor[i] != kolom[k]) continue;
-                    if (ke == baris) {
-                        int t = cariTransaksiAktif(i);
-                        if (lapis == 0) isi = namaMotor[i];
-                        else if (statusMotor[i] == "Disewa" && t != -1) isi = namaPenyewa[t];
-                        else if (statusMotor[i] == "Servis") isi = "sedang servis";
-                        else isi = rupiah(tarifMotor[i]) + "/hari";
-                    }
-                    ke++;
-                }
-                if (isi == "") cout << string(26, ' ');
-                else cout << "| " << left << setw(20) << isi << " |  ";
-            }
-            cout << "\n";
-        }
-        cout << "  ";
-        for (int k = 0; k < 3; k++) {
-            if (baris < hitungStatus(kolom[k])) cout << "+----------------------  ";
-            else cout << string(26, ' ');
-        }
-        cout << "\n";
-    }
-    garis();
-}
-
-// ---------- 5. Tabel Armada ----------
+// ---------- 2. Tabel Armada ----------
 // Tabel semua motor. Di bawahnya bisa cari nama dan urutkan tarif.
 void gambarTabel(string cari, bool urutTermurah) {
     // Urutan tampil disimpan di array indeks, data asli tidak berubah.
@@ -492,7 +310,7 @@ void gambarTabel(string cari, bool urutTermurah) {
              << setw(12) << penyewa << kembali << "\n";
         tampil++;
     }
-    if (jumlahMotor == 0) cout << "  Belum ada data motor. Isi dulu lewat menu 8. Tambah Motor.\n";
+    if (jumlahMotor == 0) cout << "  Belum ada data motor. Isi dulu lewat menu 5. Tambah Motor.\n";
     else if (tampil == 0) cout << "  Motor tidak ditemukan.\n";
     garis();
     cout << "  Menampilkan " << tampil << " dari " << jumlahMotor << " motor\n";
@@ -516,7 +334,7 @@ void tampilTabel() {
     }
 }
 
-// ---------- 6. Sewa Motor ----------
+// ---------- 3. Sewa Motor ----------
 // Pilih motor tersedia, isi penyewa dan lama sewa, keluar struknya.
 void sewaMotor() {
     judulLayar("SEWA MOTOR");
@@ -526,7 +344,7 @@ void sewaMotor() {
     }
     if (hitungStatus("Tersedia") == 0) {
         cout << "  Belum ada motor yang tersedia.\n";
-        cout << "  Tambah motor dulu lewat menu 8. Tambah Motor.\n";
+        cout << "  Tambah motor dulu lewat menu 5. Tambah Motor.\n";
         return;
     }
     for (int i = 0; i < jumlahMotor; i++) {
@@ -592,7 +410,7 @@ void sewaMotor() {
     garis();
 }
 
-// ---------- 7. Kembalikan Motor ----------
+// ---------- 4. Kembalikan Motor ----------
 // Pilih transaksi aktif, isi hari telat, denda dihitung otomatis.
 void kembalikanMotor() {
     judulLayar("KEMBALIKAN MOTOR");
@@ -630,7 +448,7 @@ void kembalikanMotor() {
     cout << "  BERHASIL: " << namaMotor[motorDisewa[t]] << " kembali. Denda " << rupiah(denda[t]) << "\n";
 }
 
-// ---------- 8. Tambah Motor ----------
+// ---------- 5. Tambah Motor ----------
 // Motor baru langsung berstatus Tersedia.
 void tambahMotor() {
     judulLayar("TAMBAH MOTOR");
@@ -667,7 +485,7 @@ void tambahMotor() {
     cout << "  BERHASIL: motor tersimpan dengan ID " << jumlahMotor << ".\n";
 }
 
-// ---------- 9. Laporan ----------
+// ---------- 6. Laporan ----------
 // Ringkasan angka dan riwayat semua transaksi.
 void tampilLaporan() {
     int aktif = 0;
@@ -699,8 +517,8 @@ void tampilLaporan() {
 // ---------- Menu utama ----------
 // Program berputar di menu sampai pengguna memilih 0.
 int main() {
-    // Minta tanggal hari ini sekali di awal, dipakai Dashboard,
-    // Kalender, Agenda, dan tanggal mulai sewa.
+    // Minta tanggal hari ini sekali di awal, dipakai Dashboard
+    // dan tanggal mulai sewa.
     bersihkanLayar();
     tampilJudul();
     cout << "Masukkan tanggal hari ini dulu.\n";
@@ -720,32 +538,26 @@ int main() {
         bersihkanLayar(); // menu utama juga selalu dibuka dari layar bersih
         tampilJudul();
         cout << "1. Dashboard\n";
-        cout << "2. Kalender\n";
-        cout << "3. Agenda\n";
-        cout << "4. Board Armada\n";
-        cout << "5. Tabel Armada\n";
-        cout << "6. Sewa Motor\n";
-        cout << "7. Kembalikan Motor\n";
-        cout << "8. Tambah Motor\n";
-        cout << "9. Laporan\n";
+        cout << "2. Tabel Armada\n";
+        cout << "3. Sewa Motor\n";
+        cout << "4. Kembalikan Motor\n";
+        cout << "5. Tambah Motor\n";
+        cout << "6. Laporan\n";
         cout << "0. Keluar\n";
-        pilihan = bacaAngka("Pilih menu (0-9): ");
+        pilihan = bacaAngka("Pilih menu (0-6): ");
 
         switch (pilihan) {
             case 1: tampilDashboard(); break;
-            case 2: tampilKalender(); break;
-            case 3: tampilAgenda(); break;
-            case 4: tampilBoard(); break;
-            case 5: tampilTabel(); break;
-            case 6: sewaMotor(); break;
-            case 7: kembalikanMotor(); break;
-            case 8: tambahMotor(); break;
-            case 9: tampilLaporan(); break;
+            case 2: tampilTabel(); break;
+            case 3: sewaMotor(); break;
+            case 4: kembalikanMotor(); break;
+            case 5: tambahMotor(); break;
+            case 6: tampilLaporan(); break;
             case 0: cout << "Terima kasih!\n"; break;
             default: cout << "Pilihan tidak valid.\n";
         }
-        // Kalender dan Tabel sudah punya menu sendiri di dalamnya.
-        if (pilihan != 0 && pilihan != 2 && pilihan != 5) {
+        // Tabel sudah punya menu sendiri di dalamnya.
+        if (pilihan != 0 && pilihan != 2) {
             bacaTeks("Tekan Enter untuk kembali ke menu...");
         }
     }
