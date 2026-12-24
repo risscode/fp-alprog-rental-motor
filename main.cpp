@@ -3,6 +3,7 @@
 #include <iostream>
 #include <string>
 #include <iomanip>
+#include <cstdlib> // untuk system(), dipakai membersihkan layar
 using namespace std;
 
 // Tanggal "hari ini" dikunci di sini. Ubah tiga angka ini kalau perlu.
@@ -82,13 +83,30 @@ string hurufKecil(string teks) {
     return teks;
 }
 
+// Membersihkan layar sebelum membuka menu atau layar baru,
+// supaya tampilan sebelumnya tidak menumpuk.
+// Perintahnya beda tiap sistem operasi: Windows memakai "cls",
+// Linux dan macOS memakai "clear". #ifdef memilih salah satunya
+// otomatis saat program di-compile, jadi kode yang sama jalan di keduanya.
+void bersihkanLayar() {
+#ifdef _WIN32
+    system("cls");
+#else
+    system("clear");
+#endif
+}
+
 void garis() {
     cout << "================================================================================\n";
 }
 
 // Judul setiap layar, misalnya DASHBOARD atau LAPORAN.
+// Layar dibersihkan dulu di sini, jadi setiap menu yang dibuka
+// selalu mulai dari layar kosong. Hasil atau struk tidak hilang
+// sebelum dibaca karena clear hanya jalan saat layar baru dibuka,
+// dan setelah aksi selesai program menunggu Enter dulu.
 void judulLayar(string judul) {
-    cout << "\n";
+    bersihkanLayar();
     garis();
     cout << "  " << judul << "\n";
     garis();
@@ -487,7 +505,10 @@ void tampilTabel() {
         if (pilih == 1) cari = hurufKecil(bacaTeks("  Nama motor yang dicari : "));
         else if (pilih == 2) urutTermurah = true;
         else if (pilih == 3) { cari = ""; urutTermurah = false; }
-        else if (pilih != 0) cout << "  Pilihan tidak valid.\n";
+        else if (pilih != 0) {
+            cout << "  Pilihan tidak valid.\n";
+            bacaTeks("  Tekan Enter untuk lanjut...");
+        }
     }
 }
 
@@ -665,7 +686,7 @@ void tampilLaporan() {
 int main() {
     int pilihan = -1;
     while (pilihan != 0) {
-        cout << string(40, '\n'); // bersihkan layar secara sederhana
+        bersihkanLayar(); // menu utama juga selalu dibuka dari layar bersih
         tampilJudul();
         cout << "1. Dashboard\n";
         cout << "2. Kalender\n";
