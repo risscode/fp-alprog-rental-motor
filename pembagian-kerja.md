@@ -23,22 +23,20 @@ ini diinput sekali di awal program. Setiap membuka menu, layar otomatis
 dibersihkan dulu.
 
 Kode dibagi 5 bagian yang jelas terpisah di dalam `main.cpp`,
-satu bagian satu orang, ditandai komentar pemisah besar
-`BAGIAN 1` sampai `BAGIAN 5`. Di bawah data bersama ada daftar
-deklarasi fungsi semua bagian, jadi tiap bagian bisa dicopot dan
-dipasang lagi tanpa merusak bagian lain selama deklarasinya ada.
-Data bersama di Bagian 1 adalah kontrak antar bagian.
+satu bagian satu orang, ditandai komentar pemisah
+`BAGIAN 1` sampai `BAGIAN 5`. Status motor hanya dua:
+Tersedia dan Disewa.
 
 | Orang | Nama | Baris di `main.cpp` | Bagian kode | Bagian laporan |
 |---|---|---|---|---|
-| 1 |  | 1–141 dan 567–614 | Fondasi, data array, fungsi bantu, judul, menu utama, input tanggal | Pendahuluan dan latar belakang |
-| 2 |  | 142–256 | Dashboard | Perancangan dan flowchart |
-| 3 |  | 257–345 | Tabel Armada | Implementasi Dashboard dan Tabel |
-| 4 |  | 346–455 | Sewa Motor | Implementasi Sewa, Kembali, Tambah, Laporan |
-| 5 |  | 456–566 | Kembalikan, Tambah Motor, Laporan | Pengujian, kesimpulan, merapikan gabungan laporan |
+| 1 |  | 1–141 dan 510–556 | Fondasi, data array, fungsi bantu, judul, menu utama, input tanggal | Pendahuluan dan latar belakang |
+| 2 |  | 142–255 | Dashboard | Perancangan dan flowchart |
+| 3 |  | 256–293 | Tabel Armada | Implementasi Dashboard dan Tabel |
+| 4 |  | 294–399 | Sewa Motor | Implementasi Sewa, Kembali, Tambah, Laporan |
+| 5 |  | 400–509 | Kembalikan, Tambah Motor, Laporan | Pengujian, kesimpulan, merapikan gabungan laporan |
 
-Nomor baris mengikuti `main.cpp` versi sekarang, total 614 baris.
-Semua baris 1–616 terbagi habis ke lima orang, tidak ada yang dobel
+Nomor baris mengikuti `main.cpp` versi sekarang, total 556 baris.
+Semua baris 1–556 terbagi habis ke lima orang, tidak ada yang dobel
 dan tidak ada yang kosong.
 
 Pembagian isi laporan ini menyesuaikan format resmi dari Pak Majid.
@@ -49,7 +47,7 @@ yang sesuai.
 
 ## Orang 1 — Fondasi dan Menu Utama
 
-Baris: 1–141 dan 567–614
+Baris: 1–141 dan 510–556
 
 Nama:
 
@@ -98,7 +96,7 @@ Bagian laporan: pendahuluan dan latar belakang.
 
 ## Orang 2 — Dashboard
 
-Baris: 142–256
+Baris: 142–255
 
 Nama:
 
@@ -132,8 +130,7 @@ Pertanyaan dosen yang mungkin muncul:
   angka yang lebih besar berarti tanggal yang lebih akhir.
 - Kalau data masih kosong? Semua angka 0 dan ada pesan untuk mengisi
   lewat menu Tambah Motor.
-- Status Servis kok selalu 0? Kolomnya disiapkan, tapi belum ada menu
-  yang mengubah motor menjadi Servis.
+- Status motor ada apa saja? Hanya Tersedia dan Disewa.
 
 Bagian laporan: perancangan dan flowchart.
 
@@ -141,39 +138,41 @@ Bagian laporan: perancangan dan flowchart.
 
 ## Orang 3 — Tabel Armada
 
-Baris: 257–345
+Baris: 256–293
 
 Nama:
 
 Fungsi yang dijelaskan:
 
 - `cariTransaksiAktif()`
-- `gambarTabel()`, `tampilTabel()`
+- `tampilTabel()`
 
 Alur penjelasan:
 
-1. Tabel menampilkan semua motor: ID, nama, plat, tarif, status,
-   penyewa, dan tanggal kembali. Penyewa dan tanggal kembali diambil
-   dari transaksi aktif motor itu lewat `cariTransaksiAktif()`.
-2. Cari nama memakai linear search. Nama motor dan kata kunci sama-sama
-   diubah jadi huruf kecil dulu, lalu dicek apakah nama mengandung kata
-   kunci, jadi mencari "beat" tetap ketemu "Honda Beat".
-3. Urutkan tarif memakai bubble sort pada array indeks. Yang ditukar
-   urutan tampilnya saja, data asli di array tidak berubah.
-4. Menu kecil di bawah tabel berputar memakai perulangan sampai
-   pengguna memilih 0 untuk kembali.
+1. Menu Tabel Armada langsung menampilkan semua motor, tanpa submenu.
+   Kolomnya ID, nama, plat, tarif, status, penyewa, dan tanggal
+   kembali. Di bawah tabel ada total motor, lalu tekan Enter untuk
+   kembali ke menu utama.
+2. Penyewa dan tanggal kembali diambil dari transaksi aktif motor itu
+   lewat `cariTransaksiAktif()`, yang mencari satu per satu di array
+   transaksi. Kalau motor tidak sedang disewa, kolomnya tanda `-`.
+3. Kalau belum ada motor, tabel kosong dan ada pesan untuk mengisi
+   lewat menu Tambah Motor.
 
-Materi yang ditunjukkan: linear search, bubble sort, array,
-perulangan, percabangan, fungsi.
+Materi yang ditunjukkan: array, perulangan, percabangan, fungsi.
+Catatan: fitur cari nama dan urutkan tarif sudah dihapus biar tidak
+boros fitur, jadi linear search dan bubble sort tidak lagi ada di
+bagian Tabel. Bubble sort masih ada di Dashboard untuk mengurutkan
+jadwal kembali terdekat.
 
 Pertanyaan dosen yang mungkin muncul:
 
-- Kenapa yang diurutkan array indeks, bukan datanya langsung? Supaya
-  data asli tidak berubah urutannya, ID motor tetap sama.
-- Pencarian huruf besar kecil berpengaruh? Tidak, dua-duanya diubah
-  jadi huruf kecil sebelum dibandingkan.
-- Kalau motor tidak ditemukan? Ada pesan "Motor tidak ditemukan" dan
-  jumlah yang ditampilkan 0.
+- Kenapa tabelnya tidak ada menu cari? Biar sederhana, semua motor
+  langsung tampil sekaligus.
+- Penyewa dan tanggal kembali diambil dari mana? Dari transaksi yang
+  masih aktif untuk motor itu, dicari pakai `cariTransaksiAktif()`.
+- Kalau data masih kosong? Tabel kosong, total 0 motor, ada pesan
+  untuk mengisi lewat menu Tambah Motor.
 
 Bagian laporan: implementasi Dashboard dan Tabel.
 
@@ -181,7 +180,7 @@ Bagian laporan: implementasi Dashboard dan Tabel.
 
 ## Orang 4 — Sewa Motor
 
-Baris: 346–455
+Baris: 294–399
 
 Nama:
 
@@ -195,8 +194,8 @@ Alur penjelasan:
 
 1. Program menampilkan motor yang statusnya Tersedia. Kalau tidak ada,
    pengguna diarahkan ke menu Tambah Motor.
-2. Nomor motor dicek: harus ada, tidak sedang disewa, dan tidak sedang
-   servis. Nama penyewa dan lama sewa juga divalidasi.
+2. Nomor motor dicek: harus ada dan tidak sedang disewa. Nama penyewa
+   dan lama sewa juga divalidasi.
 3. Sewa selalu mulai hari ini, tanggalnya dari input di awal program.
    Tanggal kembali dihitung `hitungTanggalKembali()` dengan menambah
    lama sewa, lalu mengurangi jumlah hari bulan itu berulang kali
@@ -224,7 +223,7 @@ Bagian laporan: implementasi Sewa, Kembali, Tambah, dan Laporan.
 
 ## Orang 5 — Kembalikan, Tambah Motor, dan Laporan
 
-Baris: 456–566
+Baris: 400–509
 
 Nama:
 

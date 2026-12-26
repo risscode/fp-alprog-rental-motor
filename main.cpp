@@ -77,7 +77,7 @@ string rupiah(long long angka) {
 }
 
 // huruf besar diubah jadi huruf kecil semua
-// ini dipakai buat cari motor sama cek plat
+// ini dipakai buat cek plat
 string hurufKecil(string teks) {
     int panjang = teks.length();
     for (int i = 0; i < panjang; i++) {
@@ -177,13 +177,12 @@ void tampilDashboard() {
     judulLayar("DASHBOARD");
     cout << "  Hari ini: " << hariIni << " " << namaBulan[bulanIni - 1] << " " << tahunIni << "\n\n";
 
-    cout << "  +------------------+------------------+------------------+------------------+\n";
-    cout << "  | TOTAL MOTOR      | TERSEDIA         | DISEWA           | SERVIS           |\n";
+    cout << "  +------------------+------------------+------------------+\n";
+    cout << "  | TOTAL MOTOR      | TERSEDIA         | DISEWA           |\n";
     cout << "  | " << left << setw(17) << jumlahMotor
          << "| " << setw(17) << hitungStatus("Tersedia")
-         << "| " << setw(17) << hitungStatus("Disewa")
-         << "| " << setw(17) << hitungStatus("Servis") << "|\n";
-    cout << "  +------------------+------------------+------------------+------------------+\n";
+         << "| " << setw(17) << hitungStatus("Disewa") << "|\n";
+    cout << "  +------------------+------------------+------------------+\n";
     cout << "  Total pemasukan: " << rupiah(hitungPemasukan()) << "\n";
     if (jumlahMotor == 0) {
         cout << "  Belum ada data motor. Isi dulu lewat menu 5. Tambah Motor.\n";
@@ -240,8 +239,8 @@ void tampilDashboard() {
 
     // gambar batang ketersediaan motornya
     cout << "\n  KETERSEDIAAN ARMADA\n";
-    string daftarStatus[3] = {"Tersedia", "Disewa", "Servis"};
-    for (int k = 0; k < 3; k++) {
+    string daftarStatus[2] = {"Tersedia", "Disewa"};
+    for (int k = 0; k < 2; k++) {
         int jumlah = hitungStatus(daftarStatus[k]);
         int isi = 0;
         if (jumlahMotor > 0) {
@@ -267,38 +266,13 @@ int cariTransaksiAktif(int motor) {
     return -1;
 }
 
-// gambar tabelnya
-void gambarTabel(string cari, bool urutTermurah) {
-    // urutan tampil disimpan di array lain
-    // jadi data aslinya nggak ikut berubah
-    int urutan[50];
-    for (int i = 0; i < jumlahMotor; i++) {
-        urutan[i] = i;
-    }
-    if (urutTermurah) {
-        // bubble sort, tarif paling murah di atas
-        for (int i = 0; i < jumlahMotor - 1; i++) {
-            for (int j = 0; j < jumlahMotor - 1 - i; j++) {
-                if (tarifMotor[urutan[j]] > tarifMotor[urutan[j + 1]]) {
-                    int simpan = urutan[j];
-                    urutan[j] = urutan[j + 1];
-                    urutan[j + 1] = simpan;
-                }
-            }
-        }
-    }
-
+// tabelnya langsung nampilin semua motor
+void tampilTabel() {
     judulLayar("TABEL ARMADA");
     cout << left << "  " << setw(4) << "ID" << setw(16) << "MOTOR" << setw(12) << "PLAT"
          << setw(13) << "TARIF/HARI" << setw(11) << "STATUS" << setw(12) << "PENYEWA" << "KEMBALI\n";
     garis();
-    int tampil = 0;
-    for (int x = 0; x < jumlahMotor; x++) {
-        int i = urutan[x];
-        // linear search, kalau namanya nggak cocok dilewati aja
-        if (hurufKecil(namaMotor[i]).find(cari) == string::npos) {
-            continue;
-        }
+    for (int i = 0; i < jumlahMotor; i++) {
         string penyewa = "-";
         string kembali = "-";
         int t = cariTransaksiAktif(i);
@@ -309,38 +283,12 @@ void gambarTabel(string cari, bool urutTermurah) {
         cout << left << "  " << setw(4) << i + 1 << setw(16) << namaMotor[i] << setw(12) << platMotor[i]
              << setw(13) << rupiah(tarifMotor[i]) << setw(11) << statusMotor[i]
              << setw(12) << penyewa << kembali << "\n";
-        tampil++;
     }
     if (jumlahMotor == 0) {
         cout << "  Belum ada data motor. Isi dulu lewat menu 5. Tambah Motor.\n";
-    } else if (tampil == 0) {
-        cout << "  Motor tidak ditemukan.\n";
     }
     garis();
-    cout << "  Menampilkan " << tampil << " dari " << jumlahMotor << " motor\n";
-}
-
-// menu kecil di bawah tabel
-void tampilTabel() {
-    string cari = "";
-    bool urutTermurah = false;
-    int pilih = -1;
-    while (pilih != 0) {
-        gambarTabel(cari, urutTermurah);
-        cout << "  [1] Cari nama motor  [2] Urutkan tarif termurah  [3] Tampilkan semua  [0] Kembali\n";
-        pilih = bacaAngka("  Pilihan : ");
-        if (pilih == 1) {
-            cari = hurufKecil(bacaTeks("  Nama motor yang dicari : "));
-        } else if (pilih == 2) {
-            urutTermurah = true;
-        } else if (pilih == 3) {
-            cari = "";
-            urutTermurah = false;
-        } else if (pilih != 0) {
-            cout << "  Pilihan tidak valid.\n";
-            bacaTeks("  Tekan Enter untuk lanjut...");
-        }
-    }
+    cout << "  Total " << jumlahMotor << " motor\n";
 }
 
 // ===== BAGIAN 4: SEWA MOTOR =====
@@ -401,10 +349,6 @@ void sewaMotor() {
     }
     if (statusMotor[motor] == "Disewa") {
         cout << "  GAGAL: motor sedang disewa.\n";
-        return;
-    }
-    if (statusMotor[motor] == "Servis") {
-        cout << "  GAGAL: motor sedang diservis.\n";
         return;
     }
     string penyewa = bacaTeks("  Nama penyewa : ");
@@ -543,7 +487,6 @@ void tampilLaporan() {
     judulLayar("LAPORAN");
     cout << "  Motor tersedia    : " << hitungStatus("Tersedia") << "\n";
     cout << "  Motor disewa      : " << hitungStatus("Disewa") << "\n";
-    cout << "  Motor servis      : " << hitungStatus("Servis") << "\n";
     cout << "  Jumlah transaksi  : " << jumlahTransaksi << "\n";
     cout << "  Transaksi aktif   : " << aktif << "\n";
     cout << "  Transaksi selesai : " << jumlahTransaksi - aktif << "\n";
@@ -605,8 +548,7 @@ int main() {
             case 0: cout << "Terima kasih!\n"; break;
             default: cout << "Pilihan tidak valid.\n";
         }
-        // tabel nggak usah enter lagi, soalnya sudah ada menu sendiri
-        if (pilihan != 0 && pilihan != 2) {
+        if (pilihan != 0) {
             bacaTeks("Tekan Enter untuk kembali ke menu...");
         }
     }
