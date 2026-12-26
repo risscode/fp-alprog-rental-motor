@@ -2,9 +2,7 @@
 // program rental motor sederhana
 // pakai fungsi, array, perulangan, sama percabangan
 #include <iostream>
-#include <string>
-#include <iomanip>
-#include <cstdlib>
+#include <iomanip> // buat setw, biar tabelnya rapi
 using namespace std;
 
 // tanggal hari ini diisi pas program baru dibuka
