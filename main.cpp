@@ -1,5 +1,11 @@
 // Sistem Penyewaan Motor - Final Project Alprog, Kelompok 5
 // Program ini memakai fungsi, array, perulangan, dan percabangan.
+//
+// Struktur file ini dibagi 5 bagian, satu bagian satu orang.
+// Tiap bagian bisa dicopot dan dipasang lagi selama deklarasi
+// fungsinya tetap ada di daftar deklarasi di bawah data bersama.
+// Data bersama di Bagian 1 adalah kontrak antar bagian:
+// semua bagian membaca dan menulis array yang sama di sana.
 #include <iostream>
 #include <string>
 #include <iomanip>
@@ -42,7 +48,42 @@ int denda[100];
 bool masihAktif[100];
 int jumlahTransaksi = 0;
 
-// ---------- Fungsi bantu ----------
+// ---------- Deklarasi fungsi semua bagian ----------
+// Daftar ini membuat urutan bagian di bawah bebas dipindah.
+// Bagian 1 - fondasi
+string bacaTeks(string pesan);
+int bacaAngka(string pesan);
+string rupiah(long long angka);
+string hurufKecil(string teks);
+void bersihkanLayar();
+void garis();
+void judulLayar(string judul);
+void tampilJudul();
+int jumlahHari(int bulan, int tahun);
+// Bagian 2 - Dashboard
+string tanggalSingkat(int tgl, int bln, int thn);
+int kodeTanggal(int tgl, int bln, int thn);
+int hitungStatus(string status);
+long long hitungPemasukan();
+void tampilDashboard();
+// Bagian 3 - Tabel Armada
+int cariTransaksiAktif(int motor);
+void gambarTabel(string cari, bool urutTermurah);
+void tampilTabel();
+// Bagian 4 - Sewa Motor
+void hitungTanggalKembali(int t);
+int persenDiskon(int lama);
+void sewaMotor();
+// Bagian 5 - Kembalikan, Tambah Motor, Laporan
+void kembalikanMotor();
+void tambahMotor();
+void tampilLaporan();
+
+// ============================================================
+// BAGIAN 1 - FONDASI
+// Isi    : data bersama di atas, fungsi bantu, judul, menu utama di akhir file
+// Fungsi : bacaTeks, bacaAngka, rupiah, hurufKecil, bersihkanLayar, garis, judulLayar, tampilJudul, jumlahHari, main
+// ============================================================
 
 // Membaca satu baris ketikan pengguna.
 string bacaTeks(string pesan) {
@@ -132,32 +173,17 @@ void tampilJudul() {
     cout << "============================================================\n";
 }
 
-// ---------- Fungsi tanggal ----------
-
 // Banyak hari dalam satu bulan. Februari tahun kabisat ada 29 hari.
 int jumlahHari(int bulan, int tahun) {
     if (bulan == 2 && tahun % 4 == 0) return 29;
     return hariDalamBulan[bulan - 1];
 }
 
-// Menghitung tanggal kembali: tanggal sewa ditambah lama sewa.
-// Hasilnya langsung disimpan ke array transaksi nomor t.
-void hitungTanggalKembali(int t) {
-    int tgl = tglSewa[t] + lamaSewa[t];
-    int bln = blnSewa[t];
-    int thn = thnSewa[t];
-    while (tgl > jumlahHari(bln, thn)) {
-        tgl = tgl - jumlahHari(bln, thn);
-        bln++;
-        if (bln > 12) {
-            bln = 1;
-            thn++;
-        }
-    }
-    tglKembali[t] = tgl;
-    blnKembali[t] = bln;
-    thnKembali[t] = thn;
-}
+// ============================================================
+// BAGIAN 2 - DASHBOARD
+// Isi    : ringkasan armada, jadwal hari ini, jadwal kembali terdekat
+// Fungsi : tanggalSingkat, kodeTanggal, hitungStatus, hitungPemasukan, tampilDashboard
+// ============================================================
 
 // Tanggal ditulis singkat, contoh: 25 Des 2026
 string tanggalSingkat(int tgl, int bln, int thn) {
@@ -168,8 +194,6 @@ string tanggalSingkat(int tgl, int bln, int thn) {
 int kodeTanggal(int tgl, int bln, int thn) {
     return thn * 10000 + bln * 100 + tgl;
 }
-
-// ---------- Fungsi hitung ----------
 
 // Menghitung motor yang statusnya sama, misalnya semua yang "Tersedia".
 int hitungStatus(string status) {
@@ -189,22 +213,6 @@ long long hitungPemasukan() {
     return total;
 }
 
-// Diskon sewa: 3 hari atau lebih 5%, 7 hari atau lebih 10%.
-int persenDiskon(int lama) {
-    if (lama >= 7) return 10;
-    if (lama >= 3) return 5;
-    return 0;
-}
-
-// Mencari transaksi aktif untuk satu motor. Hasil -1 kalau tidak ada.
-int cariTransaksiAktif(int motor) {
-    for (int i = 0; i < jumlahTransaksi; i++) {
-        if (masihAktif[i] && motorDisewa[i] == motor) return i;
-    }
-    return -1;
-}
-
-// ---------- 1. Dashboard ----------
 // Ringkasan angka armada, jadwal hari ini, dan jadwal kembali terdekat.
 void tampilDashboard() {
     judulLayar("DASHBOARD");
@@ -270,7 +278,20 @@ void tampilDashboard() {
     garis();
 }
 
-// ---------- 2. Tabel Armada ----------
+// ============================================================
+// BAGIAN 3 - TABEL ARMADA
+// Isi    : tabel semua motor, cari nama, urutkan tarif termurah
+// Fungsi : cariTransaksiAktif, gambarTabel, tampilTabel
+// ============================================================
+
+// Mencari transaksi aktif untuk satu motor. Hasil -1 kalau tidak ada.
+int cariTransaksiAktif(int motor) {
+    for (int i = 0; i < jumlahTransaksi; i++) {
+        if (masihAktif[i] && motorDisewa[i] == motor) return i;
+    }
+    return -1;
+}
+
 // Tabel semua motor. Di bawahnya bisa cari nama dan urutkan tarif.
 void gambarTabel(string cari, bool urutTermurah) {
     // Urutan tampil disimpan di array indeks, data asli tidak berubah.
@@ -334,7 +355,38 @@ void tampilTabel() {
     }
 }
 
-// ---------- 3. Sewa Motor ----------
+// ============================================================
+// BAGIAN 4 - SEWA MOTOR
+// Isi    : pilih motor tersedia, hitung diskon dan tanggal kembali, cetak struk
+// Fungsi : hitungTanggalKembali, persenDiskon, sewaMotor
+// ============================================================
+
+// Menghitung tanggal kembali: tanggal sewa ditambah lama sewa.
+// Hasilnya langsung disimpan ke array transaksi nomor t.
+void hitungTanggalKembali(int t) {
+    int tgl = tglSewa[t] + lamaSewa[t];
+    int bln = blnSewa[t];
+    int thn = thnSewa[t];
+    while (tgl > jumlahHari(bln, thn)) {
+        tgl = tgl - jumlahHari(bln, thn);
+        bln++;
+        if (bln > 12) {
+            bln = 1;
+            thn++;
+        }
+    }
+    tglKembali[t] = tgl;
+    blnKembali[t] = bln;
+    thnKembali[t] = thn;
+}
+
+// Diskon sewa: 3 hari atau lebih 5%, 7 hari atau lebih 10%.
+int persenDiskon(int lama) {
+    if (lama >= 7) return 10;
+    if (lama >= 3) return 5;
+    return 0;
+}
+
 // Pilih motor tersedia, isi penyewa dan lama sewa, keluar struknya.
 void sewaMotor() {
     judulLayar("SEWA MOTOR");
@@ -410,7 +462,12 @@ void sewaMotor() {
     garis();
 }
 
-// ---------- 4. Kembalikan Motor ----------
+// ============================================================
+// BAGIAN 5 - KEMBALIKAN, TAMBAH MOTOR, LAPORAN
+// Isi    : pengembalian dan denda, motor baru, ringkasan dan riwayat
+// Fungsi : kembalikanMotor, tambahMotor, tampilLaporan
+// ============================================================
+
 // Pilih transaksi aktif, isi hari telat, denda dihitung otomatis.
 void kembalikanMotor() {
     judulLayar("KEMBALIKAN MOTOR");
@@ -448,7 +505,6 @@ void kembalikanMotor() {
     cout << "  BERHASIL: " << namaMotor[motorDisewa[t]] << " kembali. Denda " << rupiah(denda[t]) << "\n";
 }
 
-// ---------- 5. Tambah Motor ----------
 // Motor baru langsung berstatus Tersedia.
 void tambahMotor() {
     judulLayar("TAMBAH MOTOR");
@@ -485,7 +541,6 @@ void tambahMotor() {
     cout << "  BERHASIL: motor tersimpan dengan ID " << jumlahMotor << ".\n";
 }
 
-// ---------- 6. Laporan ----------
 // Ringkasan angka dan riwayat semua transaksi.
 void tampilLaporan() {
     int aktif = 0;
@@ -514,7 +569,12 @@ void tampilLaporan() {
     garis();
 }
 
-// ---------- Menu utama ----------
+// ============================================================
+// BAGIAN 1 - FONDASI (LANJUTAN)
+// Isi    : menu utama, pintu masuk program
+// Fungsi : main
+// ============================================================
+
 // Program berputar di menu sampai pengguna memilih 0.
 int main() {
     // Minta tanggal hari ini sekali di awal, dipakai Dashboard

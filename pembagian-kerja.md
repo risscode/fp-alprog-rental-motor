@@ -22,16 +22,23 @@ program berjalan, lewat menu Tambah Motor dan Sewa Motor. Tanggal hari
 ini diinput sekali di awal program. Setiap membuka menu, layar otomatis
 dibersihkan dulu.
 
+Kode dibagi 5 bagian yang jelas terpisah di dalam `main.cpp`,
+satu bagian satu orang, ditandai komentar pemisah besar
+`BAGIAN 1` sampai `BAGIAN 5`. Di bawah data bersama ada daftar
+deklarasi fungsi semua bagian, jadi tiap bagian bisa dicopot dan
+dipasang lagi tanpa merusak bagian lain selama deklarasinya ada.
+Data bersama di Bagian 1 adalah kontrak antar bagian.
+
 | Orang | Nama | Baris di `main.cpp` | Bagian kode | Bagian laporan |
 |---|---|---|---|---|
-| 1 |  | 1–144 dan 519–565 | Fondasi, data array, fungsi bantu, judul, menu utama, input tanggal | Pendahuluan dan latar belakang |
-| 2 |  | 163–192 dan 209–274 | Dashboard | Perancangan dan flowchart |
-| 3 |  | 200–208 dan 275–338 | Tabel Armada | Implementasi Dashboard dan Tabel |
-| 4 |  | 145–162, 193–199, dan 339–414 | Sewa Motor | Implementasi Sewa, Kembali, Tambah, Laporan |
-| 5 |  | 415–518 | Kembalikan, Tambah Motor, Laporan | Pengujian, kesimpulan, merapikan gabungan laporan |
+| 1 |  | 1–181 dan 572–625 | Fondasi, data array, fungsi bantu, judul, menu utama, input tanggal | Pendahuluan dan latar belakang |
+| 2 |  | 182–280 | Dashboard | Perancangan dan flowchart |
+| 3 |  | 281–357 | Tabel Armada | Implementasi Dashboard dan Tabel |
+| 4 |  | 358–464 | Sewa Motor | Implementasi Sewa, Kembali, Tambah, Laporan |
+| 5 |  | 465–571 | Kembalikan, Tambah Motor, Laporan | Pengujian, kesimpulan, merapikan gabungan laporan |
 
-Nomor baris mengikuti `main.cpp` versi sekarang, total 565 baris.
-Semua baris 1–565 terbagi habis ke lima orang, tidak ada yang dobel
+Nomor baris mengikuti `main.cpp` versi sekarang, total 625 baris.
+Semua baris 1–625 terbagi habis ke lima orang, tidak ada yang dobel
 dan tidak ada yang kosong.
 
 Pembagian isi laporan ini menyesuaikan format resmi dari Pak Majid.
@@ -42,7 +49,7 @@ yang sesuai.
 
 ## Orang 1 — Fondasi dan Menu Utama
 
-Baris: 1–144 dan 519–565
+Baris: 1–181 dan 572–625
 
 Nama:
 
@@ -91,7 +98,7 @@ Bagian laporan: pendahuluan dan latar belakang.
 
 ## Orang 2 — Dashboard
 
-Baris: 163–192 dan 209–274
+Baris: 182–280
 
 Nama:
 
@@ -134,7 +141,7 @@ Bagian laporan: perancangan dan flowchart.
 
 ## Orang 3 — Tabel Armada
 
-Baris: 200–208 dan 275–338
+Baris: 281–357
 
 Nama:
 
@@ -174,7 +181,7 @@ Bagian laporan: implementasi Dashboard dan Tabel.
 
 ## Orang 4 — Sewa Motor
 
-Baris: 145–162, 193–199, dan 339–414
+Baris: 358–464
 
 Nama:
 
@@ -217,7 +224,7 @@ Bagian laporan: implementasi Sewa, Kembali, Tambah, dan Laporan.
 
 ## Orang 5 — Kembalikan, Tambah Motor, dan Laporan
 
-Baris: 415–518
+Baris: 465–571
 
 Nama:
 
