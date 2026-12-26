@@ -31,13 +31,13 @@ Data bersama di Bagian 1 adalah kontrak antar bagian.
 
 | Orang | Nama | Baris di `main.cpp` | Bagian kode | Bagian laporan |
 |---|---|---|---|---|
-| 1 |  | 1–143 dan 569–616 | Fondasi, data array, fungsi bantu, judul, menu utama, input tanggal | Pendahuluan dan latar belakang |
-| 2 |  | 144–258 | Dashboard | Perancangan dan flowchart |
-| 3 |  | 259–347 | Tabel Armada | Implementasi Dashboard dan Tabel |
-| 4 |  | 348–457 | Sewa Motor | Implementasi Sewa, Kembali, Tambah, Laporan |
-| 5 |  | 458–568 | Kembalikan, Tambah Motor, Laporan | Pengujian, kesimpulan, merapikan gabungan laporan |
+| 1 |  | 1–141 dan 567–614 | Fondasi, data array, fungsi bantu, judul, menu utama, input tanggal | Pendahuluan dan latar belakang |
+| 2 |  | 142–256 | Dashboard | Perancangan dan flowchart |
+| 3 |  | 257–345 | Tabel Armada | Implementasi Dashboard dan Tabel |
+| 4 |  | 346–455 | Sewa Motor | Implementasi Sewa, Kembali, Tambah, Laporan |
+| 5 |  | 456–566 | Kembalikan, Tambah Motor, Laporan | Pengujian, kesimpulan, merapikan gabungan laporan |
 
-Nomor baris mengikuti `main.cpp` versi sekarang, total 616 baris.
+Nomor baris mengikuti `main.cpp` versi sekarang, total 614 baris.
 Semua baris 1–616 terbagi habis ke lima orang, tidak ada yang dobel
 dan tidak ada yang kosong.
 
@@ -49,7 +49,7 @@ yang sesuai.
 
 ## Orang 1 — Fondasi dan Menu Utama
 
-Baris: 1–143 dan 569–616
+Baris: 1–141 dan 567–614
 
 Nama:
 
@@ -98,7 +98,7 @@ Bagian laporan: pendahuluan dan latar belakang.
 
 ## Orang 2 — Dashboard
 
-Baris: 144–258
+Baris: 142–256
 
 Nama:
 
@@ -141,7 +141,7 @@ Bagian laporan: perancangan dan flowchart.
 
 ## Orang 3 — Tabel Armada
 
-Baris: 259–347
+Baris: 257–345
 
 Nama:
 
@@ -181,7 +181,7 @@ Bagian laporan: implementasi Dashboard dan Tabel.
 
 ## Orang 4 — Sewa Motor
 
-Baris: 348–457
+Baris: 346–455
 
 Nama:
 
@@ -224,7 +224,7 @@ Bagian laporan: implementasi Sewa, Kembali, Tambah, dan Laporan.
 
 ## Orang 5 — Kembalikan, Tambah Motor, dan Laporan
 
-Baris: 458–568
+Baris: 456–566
 
 Nama:
 
