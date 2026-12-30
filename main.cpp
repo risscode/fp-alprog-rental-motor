@@ -2,7 +2,6 @@
 // program rental motor sederhana
 // pakai fungsi, array, perulangan, sama percabangan
 #include <iostream>
-#include <iomanip> // buat setw, biar tabelnya rapi
 using namespace std;
 
 // tanggal hari ini diisi pas program baru dibuka
@@ -50,13 +49,22 @@ int panjangTeks(string teks) {
     return jumlah;
 }
 
+// cetak teks terus ditambah spasi di belakangnya
+// biar kolom tabelnya lurus, lebarnya diatur sendiri
+void cetakRata(string teks, int lebar) {
+    cout << teks;
+    for (int i = panjangTeks(teks); i < lebar; i++) {
+        cout << " ";
+    }
+}
+
 // buat baca ketikan user, dibaca satu-satu hurufnya sampai enter
 // jadi nama yang ada spasinya tetap bisa, contoh Honda Beat
 string bacaTeks(string pesan) {
     string teks = "";
     char huruf;
     cout << pesan;
-    while (cin.get(huruf)) {
+    while (scanf("%c", &huruf) == 1) {
         if (huruf == '\n') {
             return teks;
         }
@@ -130,15 +138,12 @@ string hurufKecil(string teks) {
 }
 
 // bersihin layar tiap buka menu
-// di windows perintahnya cls, di linux clear
+// caranya cetak baris kosong banyak-banyak
+// jadi tulisan lama terdorong ke atas
 void bersihkanLayar() {
-#ifdef _WIN32
-    if (system("cls") == 0) {
+    for (int i = 0; i < 50; i++) {
+        cout << "\n";
     }
-#else
-    if (system("clear") == 0) {
-    }
-#endif
 }
 
 void garis() {
@@ -222,9 +227,13 @@ void tampilDashboard() {
 
     cout << "  +------------------+------------------+------------------+\n";
     cout << "  | TOTAL MOTOR      | TERSEDIA         | DISEWA           |\n";
-    cout << "  | " << left << setw(17) << jumlahMotor
-         << "| " << setw(17) << hitungStatus("Tersedia")
-         << "| " << setw(17) << hitungStatus("Disewa") << "|\n";
+    cout << "  | ";
+    cetakRata(angkaJadiTeks(jumlahMotor), 17);
+    cout << "| ";
+    cetakRata(angkaJadiTeks(hitungStatus("Tersedia")), 17);
+    cout << "| ";
+    cetakRata(angkaJadiTeks(hitungStatus("Disewa")), 17);
+    cout << "|\n";
     cout << "  +------------------+------------------+------------------+\n";
     cout << "  Total pemasukan: " << rupiah(hitungPemasukan()) << "\n";
     if (jumlahMotor == 0) {
@@ -289,9 +298,16 @@ void tampilDashboard() {
         if (jumlahMotor > 0) {
             isi = jumlah * 20 / jumlahMotor;
         }
-        cout << "  " << left << setw(10) << daftarStatus[k]
-             << "[" << string(isi, '#') << string(20 - isi, '-') << "] "
-             << jumlah << "/" << jumlahMotor << "\n";
+        cout << "  ";
+        cetakRata(daftarStatus[k], 10);
+        cout << "[";
+        for (int i = 0; i < isi; i++) {
+            cout << "#";
+        }
+        for (int i = isi; i < 20; i++) {
+            cout << "-";
+        }
+        cout << "] " << jumlah << "/" << jumlahMotor << "\n";
     }
     garis();
 }
@@ -312,8 +328,14 @@ int cariTransaksiAktif(int motor) {
 // tabelnya langsung nampilin semua motor
 void tampilTabel() {
     judulLayar("TABEL ARMADA");
-    cout << left << "  " << setw(4) << "ID" << setw(16) << "MOTOR" << setw(12) << "PLAT"
-         << setw(13) << "TARIF/HARI" << setw(11) << "STATUS" << setw(12) << "PENYEWA" << "KEMBALI\n";
+    cout << "  ";
+    cetakRata("ID", 4);
+    cetakRata("MOTOR", 16);
+    cetakRata("PLAT", 12);
+    cetakRata("TARIF/HARI", 13);
+    cetakRata("STATUS", 11);
+    cetakRata("PENYEWA", 12);
+    cout << "KEMBALI\n";
     garis();
     for (int i = 0; i < jumlahMotor; i++) {
         string penyewa = "-";
@@ -323,9 +345,14 @@ void tampilTabel() {
             penyewa = namaPenyewa[t];
             kembali = tanggalSingkat(tglKembali[t], blnKembali[t], thnKembali[t]);
         }
-        cout << left << "  " << setw(4) << i + 1 << setw(16) << namaMotor[i] << setw(12) << platMotor[i]
-             << setw(13) << rupiah(tarifMotor[i]) << setw(11) << statusMotor[i]
-             << setw(12) << penyewa << kembali << "\n";
+        cout << "  ";
+        cetakRata(angkaJadiTeks(i + 1), 4);
+        cetakRata(namaMotor[i], 16);
+        cetakRata(platMotor[i], 12);
+        cetakRata(rupiah(tarifMotor[i]), 13);
+        cetakRata(statusMotor[i], 11);
+        cetakRata(penyewa, 12);
+        cout << kembali << "\n";
     }
     if (jumlahMotor == 0) {
         cout << "  Belum ada data motor. Isi dulu lewat menu 5. Tambah Motor.\n";
@@ -381,8 +408,9 @@ void sewaMotor() {
     }
     for (int i = 0; i < jumlahMotor; i++) {
         if (statusMotor[i] == "Tersedia") {
-            cout << "  " << i + 1 << ". " << left << setw(16) << namaMotor[i]
-                 << rupiah(tarifMotor[i]) << "/hari\n";
+            cout << "  " << i + 1 << ". ";
+            cetakRata(namaMotor[i], 16);
+            cout << rupiah(tarifMotor[i]) << "/hari\n";
         }
     }
     int motor = bacaAngka("  Nomor motor : ") - 1;
@@ -540,12 +568,15 @@ void tampilLaporan() {
         cout << "  Belum ada transaksi.\n";
     }
     for (int i = 0; i < jumlahTransaksi; i++) {
-        cout << left << "  " << setw(4) << i + 1 << setw(12) << namaPenyewa[i]
-             << setw(16) << namaMotor[motorDisewa[i]]
-             << setw(10) << angkaJadiTeks(lamaSewa[i]) + " hari"
-             << setw(14) << rupiah(totalBayar[i])
-             << "denda " << setw(12) << rupiah(denda[i])
-             << (masihAktif[i] ? "Aktif" : "Selesai") << "\n";
+        cout << "  ";
+        cetakRata(angkaJadiTeks(i + 1), 4);
+        cetakRata(namaPenyewa[i], 12);
+        cetakRata(namaMotor[motorDisewa[i]], 16);
+        cetakRata(angkaJadiTeks(lamaSewa[i]) + " hari", 10);
+        cetakRata(rupiah(totalBayar[i]), 14);
+        cout << "denda ";
+        cetakRata(rupiah(denda[i]), 12);
+        cout << (masihAktif[i] ? "Aktif" : "Selesai") << "\n";
     }
     garis();
 }
