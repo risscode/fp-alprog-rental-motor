@@ -15,6 +15,7 @@ Menu program:
 4. Kembalikan Motor
 5. Tambah Motor
 6. Laporan
+7. Hapus Motor
 0. Keluar
 
 Data awal ada 3 motor contoh: Honda Beat, Yamaha NMAX, Honda Vario,
@@ -30,14 +31,14 @@ Tersedia dan Disewa.
 
 | Orang | Nama | Baris di `main.cpp` | Bagian kode | Bagian laporan |
 |---|---|---|---|---|
-| 1 |  | 1–190 dan 585–630 | Fondasi, data array, fungsi bantu, judul, menu utama, input tanggal | Pendahuluan dan latar belakang |
-| 2 |  | 191–315 | Dashboard | Perancangan dan flowchart |
-| 3 |  | 316–364 | Tabel Armada | Implementasi Dashboard dan Tabel |
-| 4 |  | 365–471 | Sewa Motor | Implementasi Sewa, Kembali, Tambah, Laporan |
-| 5 |  | 472–584 | Kembalikan, Tambah Motor, Laporan | Pengujian, kesimpulan, merapikan gabungan laporan |
+| 1 |  | 1–193 dan 639–686 | Fondasi, data array, fungsi bantu, judul, menu utama, input tanggal | Pendahuluan dan latar belakang |
+| 2 |  | 194–318 | Dashboard | Perancangan dan flowchart |
+| 3 |  | 319–367 | Tabel Armada | Implementasi Dashboard dan Tabel |
+| 4 |  | 368–475 | Sewa Motor | Implementasi Sewa, Kembali, Tambah, Hapus, Laporan |
+| 5 |  | 476–638 | Kembalikan, Tambah Motor, Hapus Motor, Laporan | Pengujian, kesimpulan, merapikan gabungan laporan |
 
-Nomor baris mengikuti `main.cpp` versi sekarang, total 630 baris.
-Semua baris 1–599 terbagi habis ke lima orang, tidak ada yang dobel
+Nomor baris mengikuti `main.cpp` versi sekarang, total 686 baris.
+Semua baris 1–686 terbagi habis ke lima orang, tidak ada yang dobel
 dan tidak ada yang kosong.
 
 Pembagian isi laporan ini menyesuaikan format resmi dari Pak Majid.
@@ -48,7 +49,7 @@ yang sesuai.
 
 ## Orang 1 — Fondasi dan Menu Utama
 
-Baris: 1–190 dan 585–630
+Baris: 1–193 dan 639–686
 
 Nama:
 
@@ -71,9 +72,8 @@ Alur penjelasan:
 3. `bacaAngka()` membaca ketikan sebagai teks lalu mengubahnya jadi
    angka per karakter. Kalau ada huruf, hasilnya -1 dan program tidak
    crash.
-4. `bersihkanLayar()` memakai `system("cls")` di Windows dan
-   `system("clear")` di Linux, dipilih otomatis oleh `#ifdef _WIN32`
-   saat compile.
+4. `bersihkanLayar()` mencetak 50 baris kosong memakai perulangan,
+   jadi tulisan lama terdorong ke atas dan layar terlihat bersih.
 5. `main()` meminta tanggal hari ini sekali di awal dengan validasi,
    lalu berputar di menu memakai perulangan `while` dan percabangan
    `switch` sampai pengguna memilih 0.
@@ -97,7 +97,7 @@ Bagian laporan: pendahuluan dan latar belakang.
 
 ## Orang 2 — Dashboard
 
-Baris: 191–315
+Baris: 194–318
 
 Nama:
 
@@ -139,7 +139,7 @@ Bagian laporan: perancangan dan flowchart.
 
 ## Orang 3 — Tabel Armada
 
-Baris: 316–364
+Baris: 319–367
 
 Nama:
 
@@ -179,7 +179,7 @@ Bagian laporan: implementasi Dashboard dan Tabel.
 
 ## Orang 4 — Sewa Motor
 
-Baris: 365–471
+Baris: 368–475
 
 Nama:
 
@@ -201,7 +201,9 @@ Alur penjelasan:
    kalau melewati akhir bulan atau akhir tahun.
 4. Diskon dari `persenDiskon()`: sewa 3 hari atau lebih diskon 5%,
    7 hari atau lebih diskon 10%.
-5. Transaksi disimpan ke array, status motor berubah jadi Disewa, lalu
+5. Transaksi disimpan ke array, termasuk nama motornya di
+   `namaMotorDisewa[]` supaya riwayat laporan tetap benar kalau
+   motornya nanti dihapus. Status motor berubah jadi Disewa, lalu
    struk sewa dicetak.
 
 Materi yang ditunjukkan: percabangan, perulangan, array, fungsi.
@@ -216,13 +218,13 @@ Pertanyaan dosen yang mungkin muncul:
   perulangan mengurangi hari dalam bulan sampai tanggalnya valid,
   termasuk Februari tahun kabisat.
 
-Bagian laporan: implementasi Sewa, Kembali, Tambah, dan Laporan.
+Bagian laporan: implementasi Sewa, Kembali, Tambah, Hapus, dan Laporan.
 
 ---
 
-## Orang 5 — Kembalikan, Tambah Motor, dan Laporan
+## Orang 5 — Kembalikan, Tambah Motor, Hapus Motor, dan Laporan
 
-Baris: 472–584
+Baris: 476–638
 
 Nama:
 
@@ -230,6 +232,7 @@ Fungsi yang dijelaskan:
 
 - `kembalikanMotor()`
 - `tambahMotor()`
+- `hapusMotor()`
 - `tampilLaporan()`
 
 Alur penjelasan:
@@ -238,11 +241,20 @@ Alur penjelasan:
    memilih nomor transaksi dan mengisi telat berapa hari. Denda
    Rp25.000 per hari telat, status motor kembali Tersedia, transaksi
    ditandai selesai.
-2. Tambah Motor meminta nama, plat, dan tarif dengan validasi. Plat
-   tidak boleh sama dengan yang sudah terdaftar, dicek memakai
-   perulangan dan perbandingan huruf kecil. Motor baru langsung
-   berstatus Tersedia dan `jumlahMotor` bertambah satu.
-3. Laporan merangkum jumlah motor per status, jumlah transaksi aktif
+2. Tambah Motor meminta nama, plat, dan tarif dengan validasi. Kalau
+   di nama motor pengguna mengetik 0, program langsung kembali ke
+   menu utama tanpa menambah apa-apa. Plat tidak boleh sama dengan
+   yang sudah terdaftar, dicek memakai perulangan dan perbandingan
+   huruf kecil. Motor baru langsung berstatus Tersedia dan
+   `jumlahMotor` bertambah satu.
+3. Hapus Motor menampilkan daftar motor dan statusnya. Ketik 0 buat
+   kembali. Motor yang sedang Disewa tidak bisa dihapus. Motor
+   Tersedia dihapus dengan menggeser motor di bawahnya naik satu
+   per satu, `jumlahMotor` berkurang, dan nomor motor di transaksi
+   lama yang indeksnya lebih besar ikut dikurangi satu supaya tetap
+   menunjuk motor yang sama. Nama motor di riwayat laporan diambil
+   dari `namaMotorDisewa[]`, jadi tidak rusak sesudah motor dihapus.
+4. Laporan merangkum jumlah motor per status, jumlah transaksi aktif
    dan selesai, total pemasukan, lalu riwayat semua transaksi.
 
 Materi yang ditunjukkan: perulangan, percabangan, array, fungsi.
@@ -253,6 +265,10 @@ Pertanyaan dosen yang mungkin muncul:
   dan denda ikut masuk total pemasukan.
 - Plat yang sama bisa didaftarkan dua kali? Tidak, ditolak, dan
   perbandingannya tidak peka huruf besar kecil.
+- Motor yang sedang disewa bisa dihapus? Tidak, ditolak. Harus
+  dikembalikan dulu sampai statusnya Tersedia.
+- Riwayat laporan rusak kalau motornya dihapus? Tidak, nama motor
+  disimpan juga di transaksi dan indeks transaksi lama disesuaikan.
 - Data tersimpan setelah program ditutup? Tidak, data hanya hidup di
   memori selama program berjalan karena belum memakai file.
 
@@ -265,7 +281,8 @@ Bagian laporan: pengujian, kesimpulan, dan merapikan gabungan laporan.
 - Tiap orang membaca dan memahami bagiannya sebelum presentasi, dan
   tetap membaca bagian lain secara umum supaya nyambung saat ditanya.
 - Latihan menjalankan program dari 3 motor contoh: tambah motor, sewa,
-  cek Dashboard dan Tabel, kembalikan dengan denda, cek Laporan.
+  cek Dashboard dan Tabel, kembalikan dengan denda, hapus motor,
+  cek Laporan.
 - Compile dan uji alur penuh sebelum kumpul:
   `g++ -std=c++17 -O2 -Wall -Wextra -o main main.cpp` lalu `./main`
 - Deadline Jumat, 8 Januari 2027, 13.20 WIB.

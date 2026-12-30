@@ -27,6 +27,9 @@ int jumlahMotor = 3;
 // data sewa juga kosong, nanti nambah sendiri kalau ada yang nyewa
 string namaPenyewa[100];
 int motorDisewa[100];
+// nama motornya disimpan juga di transaksi
+// biar riwayat laporan tetap benar kalau motornya dihapus
+string namaMotorDisewa[100];
 int lamaSewa[100];
 int tglSewa[100];
 int blnSewa[100];
@@ -445,6 +448,7 @@ void sewaMotor() {
     int t = jumlahTransaksi;
     namaPenyewa[t] = penyewa;
     motorDisewa[t] = motor;
+    namaMotorDisewa[t] = namaMotor[motor];
     lamaSewa[t] = lama;
     tglSewa[t] = tgl;
     blnSewa[t] = bln;
@@ -469,7 +473,7 @@ void sewaMotor() {
     garis();
 }
 
-// ===== BAGIAN 5: KEMBALIKAN, TAMBAH MOTOR, LAPORAN =====
+// ===== BAGIAN 5: KEMBALIKAN, TAMBAH, HAPUS MOTOR, LAPORAN =====
 
 // menu buat ngembaliin motor
 void kembalikanMotor() {
@@ -518,7 +522,11 @@ void tambahMotor() {
         cout << "  GAGAL: data motor penuh.\n";
         return;
     }
-    string nama = bacaTeks("  Nama motor : ");
+    string nama = bacaTeks("  Nama motor (ketik 0 buat kembali) : ");
+    if (nama == "0") {
+        cout << "  Kembali ke menu utama.\n";
+        return;
+    }
     if (panjangTeks(nama) == 0 || panjangTeks(nama) > 20) {
         cout << "  GAGAL: nama harus 1-20 karakter.\n";
         return;
@@ -548,6 +556,52 @@ void tambahMotor() {
     cout << "  BERHASIL: motor tersimpan dengan ID " << jumlahMotor << ".\n";
 }
 
+// menu buat hapus motor dari data
+void hapusMotor() {
+    judulLayar("HAPUS MOTOR");
+    if (jumlahMotor == 0) {
+        cout << "  Belum ada data motor yang bisa dihapus.\n";
+        return;
+    }
+    for (int i = 0; i < jumlahMotor; i++) {
+        cout << "  " << i + 1 << ". ";
+        cetakRata(namaMotor[i], 16);
+        cetakRata(platMotor[i], 12);
+        cout << statusMotor[i] << "\n";
+    }
+    int motor = bacaAngka("  Nomor motor (0 buat kembali) : ");
+    if (motor == 0) {
+        cout << "  Kembali ke menu utama.\n";
+        return;
+    }
+    motor = motor - 1;
+    if (motor < 0 || motor >= jumlahMotor) {
+        cout << "  GAGAL: motor tidak ditemukan.\n";
+        return;
+    }
+    if (statusMotor[motor] == "Disewa") {
+        cout << "  GAGAL: motor sedang disewa, tidak bisa dihapus.\n";
+        return;
+    }
+    string namaDihapus = namaMotor[motor];
+    // motor di bawahnya digeser naik satu-satu
+    for (int i = motor; i < jumlahMotor - 1; i++) {
+        namaMotor[i] = namaMotor[i + 1];
+        platMotor[i] = platMotor[i + 1];
+        tarifMotor[i] = tarifMotor[i + 1];
+        statusMotor[i] = statusMotor[i + 1];
+    }
+    jumlahMotor--;
+    // nomor motor di transaksi lama ikut digeser
+    // biar tetap nunjuk motor yang sama
+    for (int i = 0; i < jumlahTransaksi; i++) {
+        if (motorDisewa[i] > motor) {
+            motorDisewa[i]--;
+        }
+    }
+    cout << "  BERHASIL: " << namaDihapus << " sudah dihapus.\n";
+}
+
 // menu laporan, isinya ringkasan sama riwayat sewa
 void tampilLaporan() {
     int aktif = 0;
@@ -572,7 +626,7 @@ void tampilLaporan() {
         cout << "  ";
         cetakRata(angkaJadiTeks(i + 1), 4);
         cetakRata(namaPenyewa[i], 12);
-        cetakRata(namaMotor[motorDisewa[i]], 16);
+        cetakRata(namaMotorDisewa[i], 16);
         cetakRata(angkaJadiTeks(lamaSewa[i]) + " hari", 10);
         cetakRata(rupiah(totalBayar[i]), 14);
         cout << "denda ";
@@ -610,8 +664,9 @@ int main() {
         cout << "4. Kembalikan Motor\n";
         cout << "5. Tambah Motor\n";
         cout << "6. Laporan\n";
+        cout << "7. Hapus Motor\n";
         cout << "0. Keluar\n";
-        pilihan = bacaAngka("Pilih menu (0-6): ");
+        pilihan = bacaAngka("Pilih menu (0-7): ");
 
         switch (pilihan) {
             case 1: tampilDashboard(); break;
@@ -620,6 +675,7 @@ int main() {
             case 4: kembalikanMotor(); break;
             case 5: tambahMotor(); break;
             case 6: tampilLaporan(); break;
+            case 7: hapusMotor(); break;
             case 0: cout << "Terima kasih!\n"; break;
             default: cout << "Pilihan tidak valid.\n";
         }
