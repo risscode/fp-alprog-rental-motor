@@ -86,13 +86,35 @@ int bacaAngka(string pesan) {
     return angka;
 }
 
-// biar angka uangnya ada titiknya, contoh 100000 jadi Rp100.000
-string rupiah(long long angka) {
-    string teks = to_string(angka);
-    for (int i = panjangTeks(teks) - 3; i > 0; i -= 3) {
-        teks.insert(i, ".");
+// ubah angka jadi teks manual
+// digitnya diambil satu-satu dari belakang, terus disusun lagi
+string angkaJadiTeks(long long angka) {
+    if (angka == 0) {
+        return "0";
     }
-    return "Rp" + teks;
+    string teks = "";
+    while (angka > 0) {
+        char digit = '0' + angka % 10;
+        teks = digit + teks;
+        angka = angka / 10;
+    }
+    return teks;
+}
+
+// biar angka uangnya ada titiknya, contoh 100000 jadi Rp100.000
+// titiknya disisipkan manual sambil nyalin hurufnya satu-satu
+string rupiah(long long angka) {
+    string teks = angkaJadiTeks(angka);
+    string hasil = "";
+    int panjang = panjangTeks(teks);
+    for (int i = 0; i < panjang; i++) {
+        hasil = hasil + teks[i];
+        int sisa = panjang - i - 1;
+        if (sisa > 0 && sisa % 3 == 0) {
+            hasil = hasil + '.';
+        }
+    }
+    return "Rp" + hasil;
 }
 
 // huruf besar diubah jadi huruf kecil semua
@@ -164,7 +186,7 @@ int jumlahHari(int bulan, int tahun) {
 
 // tanggal ditulis pendek aja, contohnya 25 Des 2026
 string tanggalSingkat(int tgl, int bln, int thn) {
-    return to_string(tgl) + " " + bulanPendek[bln - 1] + " " + to_string(thn);
+    return angkaJadiTeks(tgl) + " " + bulanPendek[bln - 1] + " " + angkaJadiTeks(thn);
 }
 
 // tanggal diubah jadi satu angka biar gampang dibandingin
@@ -520,7 +542,7 @@ void tampilLaporan() {
     for (int i = 0; i < jumlahTransaksi; i++) {
         cout << left << "  " << setw(4) << i + 1 << setw(12) << namaPenyewa[i]
              << setw(16) << namaMotor[motorDisewa[i]]
-             << setw(10) << to_string(lamaSewa[i]) + " hari"
+             << setw(10) << angkaJadiTeks(lamaSewa[i]) + " hari"
              << setw(14) << rupiah(totalBayar[i])
              << "denda " << setw(12) << rupiah(denda[i])
              << (masihAktif[i] ? "Aktif" : "Selesai") << "\n";

@@ -29,14 +29,14 @@ Tersedia dan Disewa.
 
 | Orang | Nama | Baris di `main.cpp` | Bagian kode | Bagian laporan |
 |---|---|---|---|---|
-| 1 |  | 1–162 dan 531–577 | Fondasi, data array, fungsi bantu, judul, menu utama, input tanggal | Pendahuluan dan latar belakang |
-| 2 |  | 163–276 | Dashboard | Perancangan dan flowchart |
-| 3 |  | 277–314 | Tabel Armada | Implementasi Dashboard dan Tabel |
-| 4 |  | 315–420 | Sewa Motor | Implementasi Sewa, Kembali, Tambah, Laporan |
-| 5 |  | 421–530 | Kembalikan, Tambah Motor, Laporan | Pengujian, kesimpulan, merapikan gabungan laporan |
+| 1 |  | 1–184 dan 553–599 | Fondasi, data array, fungsi bantu, judul, menu utama, input tanggal | Pendahuluan dan latar belakang |
+| 2 |  | 185–298 | Dashboard | Perancangan dan flowchart |
+| 3 |  | 299–336 | Tabel Armada | Implementasi Dashboard dan Tabel |
+| 4 |  | 337–442 | Sewa Motor | Implementasi Sewa, Kembali, Tambah, Laporan |
+| 5 |  | 443–552 | Kembalikan, Tambah Motor, Laporan | Pengujian, kesimpulan, merapikan gabungan laporan |
 
-Nomor baris mengikuti `main.cpp` versi sekarang, total 577 baris.
-Semua baris 1–577 terbagi habis ke lima orang, tidak ada yang dobel
+Nomor baris mengikuti `main.cpp` versi sekarang, total 599 baris.
+Semua baris 1–599 terbagi habis ke lima orang, tidak ada yang dobel
 dan tidak ada yang kosong.
 
 Pembagian isi laporan ini menyesuaikan format resmi dari Pak Majid.
@@ -47,7 +47,7 @@ yang sesuai.
 
 ## Orang 1 — Fondasi dan Menu Utama
 
-Baris: 1–162 dan 531–577
+Baris: 1–184 dan 553–599
 
 Nama:
 
@@ -96,7 +96,7 @@ Bagian laporan: pendahuluan dan latar belakang.
 
 ## Orang 2 — Dashboard
 
-Baris: 163–276
+Baris: 185–298
 
 Nama:
 
@@ -138,7 +138,7 @@ Bagian laporan: perancangan dan flowchart.
 
 ## Orang 3 — Tabel Armada
 
-Baris: 277–314
+Baris: 299–336
 
 Nama:
 
@@ -180,7 +180,7 @@ Bagian laporan: implementasi Dashboard dan Tabel.
 
 ## Orang 4 — Sewa Motor
 
-Baris: 315–420
+Baris: 337–442
 
 Nama:
 
@@ -223,7 +223,7 @@ Bagian laporan: implementasi Sewa, Kembali, Tambah, dan Laporan.
 
 ## Orang 5 — Kembalikan, Tambah Motor, dan Laporan
 
-Baris: 421–530
+Baris: 443–552
 
 Nama:
 
