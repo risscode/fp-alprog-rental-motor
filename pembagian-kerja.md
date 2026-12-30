@@ -22,7 +22,9 @@ Data awal ada 3 motor contoh: Honda Beat, Yamaha NMAX, Honda Vario,
 semuanya Tersedia. Motor lain dan transaksi diisi lokal saat program
 berjalan, lewat menu Tambah Motor dan Sewa Motor. Tanggal hari
 ini diinput sekali di awal program. Setiap membuka menu, layar otomatis
-dibersihkan dulu.
+dibersihkan dulu. Setiap sewa berhasil, struknya otomatis
+juga dibuat jadi file PDF, namanya `struk-sewa-1.pdf` dan seterusnya
+mengikuti nomor transaksi.
 
 Kode dibagi 5 bagian yang jelas terpisah di dalam `main.cpp`,
 satu bagian satu orang, ditandai komentar pemisah
@@ -31,14 +33,14 @@ Tersedia dan Disewa.
 
 | Orang | Nama | Baris di `main.cpp` | Bagian kode | Bagian laporan |
 |---|---|---|---|---|
-| 1 |  | 1–193 dan 639–686 | Fondasi, data array, fungsi bantu, judul, menu utama, input tanggal | Pendahuluan dan latar belakang |
+| 1 |  | 1–193 dan 710–757 | Fondasi, data array, fungsi bantu, judul, menu utama, input tanggal | Pendahuluan dan latar belakang |
 | 2 |  | 194–318 | Dashboard | Perancangan dan flowchart |
 | 3 |  | 319–367 | Tabel Armada | Implementasi Dashboard dan Tabel |
-| 4 |  | 368–475 | Sewa Motor | Implementasi Sewa, Kembali, Tambah, Hapus, Laporan |
-| 5 |  | 476–638 | Kembalikan, Tambah Motor, Hapus Motor, Laporan | Pengujian, kesimpulan, merapikan gabungan laporan |
+| 4 |  | 368–546 | Sewa Motor dan struk PDF | Implementasi Sewa, Kembali, Tambah, Hapus, Laporan |
+| 5 |  | 547–709 | Kembalikan, Tambah Motor, Hapus Motor, Laporan | Pengujian, kesimpulan, merapikan gabungan laporan |
 
-Nomor baris mengikuti `main.cpp` versi sekarang, total 686 baris.
-Semua baris 1–686 terbagi habis ke lima orang, tidak ada yang dobel
+Nomor baris mengikuti `main.cpp` versi sekarang, total 757 baris.
+Semua baris 1–757 terbagi habis ke lima orang, tidak ada yang dobel
 dan tidak ada yang kosong.
 
 Pembagian isi laporan ini menyesuaikan format resmi dari Pak Majid.
@@ -49,7 +51,7 @@ yang sesuai.
 
 ## Orang 1 — Fondasi dan Menu Utama
 
-Baris: 1–193 dan 639–686
+Baris: 1–193 dan 710–757
 
 Nama:
 
@@ -177,9 +179,9 @@ Bagian laporan: implementasi Dashboard dan Tabel.
 
 ---
 
-## Orang 4 — Sewa Motor
+## Orang 4 — Sewa Motor dan Struk PDF
 
-Baris: 368–475
+Baris: 368–546
 
 Nama:
 
@@ -188,6 +190,7 @@ Fungsi yang dijelaskan:
 - `persenDiskon()`
 - `hitungTanggalKembali()`
 - `sewaMotor()`
+- `buatPDF()` dan `cetakStrukPDF()`
 
 Alur penjelasan:
 
@@ -204,7 +207,11 @@ Alur penjelasan:
 5. Transaksi disimpan ke array, termasuk nama motornya di
    `namaMotorDisewa[]` supaya riwayat laporan tetap benar kalau
    motornya nanti dihapus. Status motor berubah jadi Disewa, lalu
-   struk sewa dicetak.
+   struk sewa dicetak di layar.
+6. Sesudah itu `cetakStrukPDF()` menyusun isi struk ukuran 80mm dan
+   `buatPDF()` menjalankannya jadi file PDF lewat browser tanpa
+   tampilan: Edge di Windows, Chromium/Chrome/Brave di Linux. Nama
+   filenya mengikuti nomor transaksi, contoh `struk-sewa-1.pdf`.
 
 Materi yang ditunjukkan: percabangan, perulangan, array, fungsi.
 
@@ -224,7 +231,7 @@ Bagian laporan: implementasi Sewa, Kembali, Tambah, Hapus, dan Laporan.
 
 ## Orang 5 — Kembalikan, Tambah Motor, Hapus Motor, dan Laporan
 
-Baris: 476–638
+Baris: 547–709
 
 Nama:
 

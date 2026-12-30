@@ -250,12 +250,12 @@ void tampilDashboard() {
     int adaJadwal = 0;
     for (int i = 0; i < jumlahTransaksi; i++) {
         if (tglSewa[i] == hariIni && blnSewa[i] == bulanIni && thnSewa[i] == tahunIni) {
-            cout << "  * SEWA BARU  " << namaMotor[motorDisewa[i]] << " -> " << namaPenyewa[i]
+            cout << "  * SEWA BARU  " << namaMotorDisewa[i] << " -> " << namaPenyewa[i]
                  << " | " << lamaSewa[i] << " hari | " << rupiah(totalBayar[i]) << "\n";
             adaJadwal++;
         }
         if (masihAktif[i] && tglKembali[i] == hariIni && blnKembali[i] == bulanIni && thnKembali[i] == tahunIni) {
-            cout << "  < KEMBALI    " << namaMotor[motorDisewa[i]] << " dari " << namaPenyewa[i] << "\n";
+            cout << "  < KEMBALI    " << namaMotorDisewa[i] << " dari " << namaPenyewa[i] << "\n";
             adaJadwal++;
         }
     }
@@ -397,6 +397,77 @@ int persenDiskon(int lama) {
     return 0;
 }
 
+// fungsi membuat PDF ukuran struk
+// caranya browser dibuka tanpa tampilan, terus dicetak jadi PDF
+// ini satu-satunya tempat system dan c_str dipakai, ngikutin contohnya
+void buatPDF(string nama, string hasil) {
+    string struk;
+    string perintah;
+
+    // mengatur ukuran struk
+    struk = "<style>@page{size:80mm 100mm;margin:5mm;}pre{font-size:12px;margin:0;}</style>";
+    struk += "<pre>" + hasil + "</pre>";
+
+#ifdef _WIN32
+    // di windows pakai microsoft edge
+    perintah = "\"\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" "
+               "--headless "
+               "--user-data-dir=\"%TEMP%\\EdgePDF\" "
+               "--no-pdf-header-footer "
+               "--print-to-pdf=\"%CD%\\" + nama + "\" "
+               "\"data:text/html," + struk + "\""
+               " >nul 2>&1\"";
+#else
+    // di linux pakai browser yang ada, dicoba satu-satu
+    // timeout biar program nggak nyangkut kalau browsernya macet
+    perintah = "timeout 20 chromium --headless --disable-gpu --no-sandbox "
+               "--user-data-dir=/tmp/RentalPDF --no-pdf-header-footer "
+               "--print-to-pdf=\"" + nama + "\" "
+               "\"data:text/html," + struk + "\" >/dev/null 2>&1";
+    perintah += " || timeout 20 google-chrome --headless --disable-gpu --no-sandbox "
+                "--user-data-dir=/tmp/RentalPDF --no-pdf-header-footer "
+                "--print-to-pdf=\"" + nama + "\" "
+                "\"data:text/html," + struk + "\" >/dev/null 2>&1";
+    perintah += " || timeout 20 brave --headless --disable-gpu --no-sandbox "
+                "--user-data-dir=/tmp/RentalPDF --no-pdf-header-footer "
+                "--print-to-pdf=\"" + nama + "\" "
+                "\"data:text/html," + struk + "\" >/dev/null 2>&1";
+#endif
+
+    int status = system(perintah.c_str());
+
+    if (status == 0) {
+        cout << "  Struk PDF selesai dibuat: " << nama << "\n";
+    } else {
+        cout << "  Gagal membuat struk PDF.\n";
+    }
+}
+
+// isi struk sewanya disusun di sini, terus dibuat jadi PDF
+void cetakStrukPDF(int t, int subtotal, int potongan) {
+    string hasil;
+    hasil = "========================<br>";
+    hasil += "       RENTAL MOTOR<br>";
+    hasil += "  SISTEM PENYEWAAN MOTOR<br>";
+    hasil += "========================<br>";
+    hasil += "Struk Sewa   : " + angkaJadiTeks(t + 1) + "<br>";
+    hasil += "Penyewa      : " + namaPenyewa[t] + "<br>";
+    hasil += "Motor        : " + namaMotorDisewa[t] + "<br>";
+    hasil += "Plat         : " + platMotor[motorDisewa[t]] + "<br>";
+    hasil += "Tanggal sewa : " + tanggalSingkat(tglSewa[t], blnSewa[t], thnSewa[t]) + "<br>";
+    hasil += "Kembali      : " + tanggalSingkat(tglKembali[t], blnKembali[t], thnKembali[t]) + "<br>";
+    hasil += "Lama sewa    : " + angkaJadiTeks(lamaSewa[t]) + " hari<br>";
+    hasil += "Tarif        : " + rupiah(tarifMotor[motorDisewa[t]]) + "/hari<br>";
+    hasil += "Subtotal     : " + rupiah(subtotal) + "<br>";
+    hasil += "Diskon       : " + angkaJadiTeks(persenDiskon(lamaSewa[t])) + "% (-" + rupiah(potongan) + ")<br>";
+    hasil += "TOTAL BAYAR  : " + rupiah(totalBayar[t]) + "<br>";
+    hasil += "========================<br>";
+    hasil += "       TERIMA KASIH<br>";
+
+    // nama filenya ngikutin nomor transaksi
+    buatPDF("struk-sewa-" + angkaJadiTeks(t + 1) + ".pdf", hasil);
+}
+
 // menu buat nyewa motor
 void sewaMotor() {
     judulLayar("SEWA MOTOR");
@@ -431,10 +502,6 @@ void sewaMotor() {
         cout << "  GAGAL: nama harus 1-20 karakter.\n";
         return;
     }
-    // sewanya mulai hari ini
-    int tgl = hariIni;
-    int bln = bulanIni;
-    int thn = tahunIni;
     int lama = bacaAngka("  Lama sewa (hari) : ");
     if (lama < 1 || lama > 365) {
         cout << "  GAGAL: lama sewa harus 1-365 hari.\n";
@@ -442,7 +509,8 @@ void sewaMotor() {
     }
 
     int subtotal = tarifMotor[motor] * lama;
-    int potongan = subtotal * persenDiskon(lama) / 100;
+    int persen = persenDiskon(lama);
+    int potongan = subtotal * persen / 100;
 
     // simpan data sewanya ke array
     int t = jumlahTransaksi;
@@ -450,9 +518,10 @@ void sewaMotor() {
     motorDisewa[t] = motor;
     namaMotorDisewa[t] = namaMotor[motor];
     lamaSewa[t] = lama;
-    tglSewa[t] = tgl;
-    blnSewa[t] = bln;
-    thnSewa[t] = thn;
+    // sewanya mulai hari ini
+    tglSewa[t] = hariIni;
+    blnSewa[t] = bulanIni;
+    thnSewa[t] = tahunIni;
     hitungTanggalKembali(t);
     totalBayar[t] = subtotal - potongan;
     denda[t] = 0;
@@ -465,12 +534,14 @@ void sewaMotor() {
     cout << "  STRUK SEWA #" << t + 1 << "\n";
     cout << "  Motor    : " << namaMotor[motor] << " (" << platMotor[motor] << ")\n";
     cout << "  Penyewa  : " << penyewa << "\n";
-    cout << "  Mulai    : " << tanggalSingkat(tgl, bln, thn) << "\n";
+    cout << "  Mulai    : " << tanggalSingkat(hariIni, bulanIni, tahunIni) << "\n";
     cout << "  Kembali  : " << tanggalSingkat(tglKembali[t], blnKembali[t], thnKembali[t]) << "\n";
     cout << "  Subtotal : " << rupiah(subtotal) << "\n";
-    cout << "  Diskon   : " << persenDiskon(lama) << "% (-" << rupiah(potongan) << ")\n";
+    cout << "  Diskon   : " << persen << "% (-" << rupiah(potongan) << ")\n";
     cout << "  TOTAL    : " << rupiah(totalBayar[t]) << "\n";
     garis();
+    // struknya sekalian dibuat jadi PDF
+    cetakStrukPDF(t, subtotal, potongan);
 }
 
 // ===== BAGIAN 5: KEMBALIKAN, TAMBAH, HAPUS MOTOR, LAPORAN =====
