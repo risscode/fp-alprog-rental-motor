@@ -33,14 +33,14 @@ Tersedia dan Disewa.
 
 | Orang | Nama | Baris di `main.cpp` | Bagian kode | Bagian laporan |
 |---|---|---|---|---|
-| 1 |  | 1–193 dan 710–757 | Fondasi, data array, fungsi bantu, judul, menu utama, input tanggal | Pendahuluan dan latar belakang |
-| 2 |  | 194–318 | Dashboard | Perancangan dan flowchart |
-| 3 |  | 319–367 | Tabel Armada | Implementasi Dashboard dan Tabel |
-| 4 |  | 368–546 | Sewa Motor dan struk PDF | Implementasi Sewa, Kembali, Tambah, Hapus, Laporan |
-| 5 |  | 547–709 | Kembalikan, Tambah Motor, Hapus Motor, Laporan | Pengujian, kesimpulan, merapikan gabungan laporan |
+| 1 |  | 1–193 dan 706–753 | Fondasi, data array, fungsi bantu, judul, menu utama, input tanggal | Pendahuluan dan latar belakang |
+| 2 |  | 194–314 | Dashboard | Perancangan dan flowchart |
+| 3 |  | 315–363 | Tabel Armada | Implementasi Dashboard dan Tabel |
+| 4 |  | 364–542 | Sewa Motor dan struk PDF | Implementasi Sewa, Kembali, Tambah, Hapus, Laporan |
+| 5 |  | 543–705 | Kembalikan, Tambah Motor, Hapus Motor, Laporan | Pengujian, kesimpulan, merapikan gabungan laporan |
 
-Nomor baris mengikuti `main.cpp` versi sekarang, total 757 baris.
-Semua baris 1–757 terbagi habis ke lima orang, tidak ada yang dobel
+Nomor baris mengikuti `main.cpp` versi sekarang, total 753 baris.
+Semua baris 1–753 terbagi habis ke lima orang, tidak ada yang dobel
 dan tidak ada yang kosong.
 
 Pembagian isi laporan ini menyesuaikan format resmi dari Pak Majid.
@@ -51,7 +51,7 @@ yang sesuai.
 
 ## Orang 1 — Fondasi dan Menu Utama
 
-Baris: 1–193 dan 710–757
+Baris: 1–193 dan 706–753
 
 Nama:
 
@@ -99,7 +99,7 @@ Bagian laporan: pendahuluan dan latar belakang.
 
 ## Orang 2 — Dashboard
 
-Baris: 194–318
+Baris: 194–314
 
 Nama:
 
@@ -115,8 +115,9 @@ Alur penjelasan:
    perulangan di `hitungStatus()`.
 2. Total pemasukan dijumlahkan dari semua transaksi, sewa ditambah
    denda, di `hitungPemasukan()`.
-3. Jadwal hari ini menyaring transaksi yang tanggal sewa atau tanggal
-   kembalinya sama dengan tanggal hari ini.
+3. Jadwal hari ini menampilkan sewa baru hari ini. Sewa selalu mulai
+   hari ini dan lama minimal 1 hari, jadi tanggal kembali tidak pernah
+   sama dengan hari ini.
 4. Jadwal kembali terdekat mengumpulkan transaksi aktif lalu
    mengurutkannya dari tanggal kembali paling dekat memakai bubble sort.
    Tanggal dibandingkan sebagai satu angka lewat `kodeTanggal()`,
@@ -141,7 +142,7 @@ Bagian laporan: perancangan dan flowchart.
 
 ## Orang 3 — Tabel Armada
 
-Baris: 319–367
+Baris: 315–363
 
 Nama:
 
@@ -181,7 +182,7 @@ Bagian laporan: implementasi Dashboard dan Tabel.
 
 ## Orang 4 — Sewa Motor dan Struk PDF
 
-Baris: 368–546
+Baris: 364–542
 
 Nama:
 
@@ -231,7 +232,7 @@ Bagian laporan: implementasi Sewa, Kembali, Tambah, Hapus, dan Laporan.
 
 ## Orang 5 — Kembalikan, Tambah Motor, Hapus Motor, dan Laporan
 
-Baris: 547–709
+Baris: 543–705
 
 Nama:
 

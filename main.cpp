@@ -5,9 +5,9 @@
 using namespace std;
 
 // tanggal hari ini diisi pas program baru dibuka
-int hariIni = 1;
-int bulanIni = 1;
-int tahunIni = 2026;
+int hariIni;
+int bulanIni;
+int tahunIni;
 
 string namaBulan[12] = {"Januari", "Februari", "Maret", "April", "Mei", "Juni",
     "Juli", "Agustus", "September", "Oktober", "November", "Desember"};
@@ -252,10 +252,6 @@ void tampilDashboard() {
         if (tglSewa[i] == hariIni && blnSewa[i] == bulanIni && thnSewa[i] == tahunIni) {
             cout << "  * SEWA BARU  " << namaMotorDisewa[i] << " -> " << namaPenyewa[i]
                  << " | " << lamaSewa[i] << " hari | " << rupiah(totalBayar[i]) << "\n";
-            adaJadwal++;
-        }
-        if (masihAktif[i] && tglKembali[i] == hariIni && blnKembali[i] == bulanIni && thnKembali[i] == tahunIni) {
-            cout << "  < KEMBALI    " << namaMotorDisewa[i] << " dari " << namaPenyewa[i] << "\n";
             adaJadwal++;
         }
     }
