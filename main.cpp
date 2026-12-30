@@ -13,6 +13,8 @@ int tahunIni = 2026;
 string namaBulan[12] = {"Januari", "Februari", "Maret", "April", "Mei", "Juni",
     "Juli", "Agustus", "September", "Oktober", "November", "Desember"};
 int hariDalamBulan[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+string bulanPendek[12] = {"Jan", "Feb", "Mar", "Apr", "Mei", "Jun",
+    "Jul", "Agu", "Sep", "Okt", "Nov", "Des"};
 
 // data motor, awalnya kosong dulu
 // nomor urutnya sama, jadi namaMotor[0] sama platMotor[0] itu motor yang sama
@@ -39,11 +41,28 @@ int jumlahTransaksi = 0;
 
 // ===== BAGIAN 1: FUNGSI BANTU SAMA MENU UTAMA =====
 
-// buat baca ketikan user
+// hitung panjang teksnya manual, dihitung satu-satu hurufnya
+int panjangTeks(string teks) {
+    int jumlah = 0;
+    while (teks[jumlah] != '\0') {
+        jumlah++;
+    }
+    return jumlah;
+}
+
+// buat baca ketikan user, dibaca satu-satu hurufnya sampai enter
+// jadi nama yang ada spasinya tetap bisa, contoh Honda Beat
 string bacaTeks(string pesan) {
-    string teks;
+    string teks = "";
+    char huruf;
     cout << pesan;
-    if (!getline(cin, teks)) {
+    while (cin.get(huruf)) {
+        if (huruf == '\n') {
+            return teks;
+        }
+        teks = teks + huruf;
+    }
+    if (teks == "") {
         return "0";
     }
     return teks;
@@ -53,7 +72,7 @@ string bacaTeks(string pesan) {
 // jadi programnya nggak langsung error
 int bacaAngka(string pesan) {
     string teks = bacaTeks(pesan);
-    int panjang = teks.length();
+    int panjang = panjangTeks(teks);
     if (panjang == 0 || panjang > 7) {
         return -1;
     }
@@ -70,7 +89,7 @@ int bacaAngka(string pesan) {
 // biar angka uangnya ada titiknya, contoh 100000 jadi Rp100.000
 string rupiah(long long angka) {
     string teks = to_string(angka);
-    for (int i = teks.length() - 3; i > 0; i -= 3) {
+    for (int i = panjangTeks(teks) - 3; i > 0; i -= 3) {
         teks.insert(i, ".");
     }
     return "Rp" + teks;
@@ -79,7 +98,7 @@ string rupiah(long long angka) {
 // huruf besar diubah jadi huruf kecil semua
 // ini dipakai buat cek plat
 string hurufKecil(string teks) {
-    int panjang = teks.length();
+    int panjang = panjangTeks(teks);
     for (int i = 0; i < panjang; i++) {
         if (teks[i] >= 'A' && teks[i] <= 'Z') {
             teks[i] = teks[i] + 32;
@@ -92,9 +111,11 @@ string hurufKecil(string teks) {
 // di windows perintahnya cls, di linux clear
 void bersihkanLayar() {
 #ifdef _WIN32
-    system("cls");
+    if (system("cls") == 0) {
+    }
 #else
-    system("clear");
+    if (system("clear") == 0) {
+    }
 #endif
 }
 
@@ -143,7 +164,7 @@ int jumlahHari(int bulan, int tahun) {
 
 // tanggal ditulis pendek aja, contohnya 25 Des 2026
 string tanggalSingkat(int tgl, int bln, int thn) {
-    return to_string(tgl) + " " + namaBulan[bln - 1].substr(0, 3) + " " + to_string(thn);
+    return to_string(tgl) + " " + bulanPendek[bln - 1] + " " + to_string(thn);
 }
 
 // tanggal diubah jadi satu angka biar gampang dibandingin
@@ -352,7 +373,7 @@ void sewaMotor() {
         return;
     }
     string penyewa = bacaTeks("  Nama penyewa : ");
-    if (penyewa.length() == 0 || penyewa.length() > 20) {
+    if (panjangTeks(penyewa) == 0 || panjangTeks(penyewa) > 20) {
         cout << "  GAGAL: nama harus 1-20 karakter.\n";
         return;
     }
@@ -447,12 +468,12 @@ void tambahMotor() {
         return;
     }
     string nama = bacaTeks("  Nama motor : ");
-    if (nama.length() == 0 || nama.length() > 20) {
+    if (panjangTeks(nama) == 0 || panjangTeks(nama) > 20) {
         cout << "  GAGAL: nama harus 1-20 karakter.\n";
         return;
     }
     string plat = bacaTeks("  Plat nomor : ");
-    if (plat.length() == 0 || plat.length() > 12) {
+    if (panjangTeks(plat) == 0 || panjangTeks(plat) > 12) {
         cout << "  GAGAL: plat harus 1-12 karakter.\n";
         return;
     }
