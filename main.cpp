@@ -15,13 +15,14 @@ int hariDalamBulan[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
 string bulanPendek[12] = {"Jan", "Feb", "Mar", "Apr", "Mei", "Jun",
     "Jul", "Agu", "Sep", "Okt", "Nov", "Des"};
 
-// data motor, awalnya kosong dulu
-// nomor urutnya sama, jadi namaMotor[0] sama platMotor[0] itu motor yang sama
-string namaMotor[50];
-string platMotor[50];
-int tarifMotor[50];
-string statusMotor[50];
-int jumlahMotor = 0;
+// data motor, nomor urutnya sama
+// jadi namaMotor[0] sama platMotor[0] itu motor yang sama
+// motor contoh biar nggak ngisi terus pas ngetes
+string namaMotor[50] = {"Honda Beat", "Yamaha NMAX", "Honda Vario"};
+string platMotor[50] = {"AB 1234 XY", "AB 5678 AB", "AB 9012 CD"};
+int tarifMotor[50] = {75000, 120000, 90000};
+string statusMotor[50] = {"Tersedia", "Tersedia", "Tersedia"};
+int jumlahMotor = 3;
 
 // data sewa juga kosong, nanti nambah sendiri kalau ada yang nyewa
 string namaPenyewa[100];

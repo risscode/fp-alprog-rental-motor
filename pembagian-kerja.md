@@ -17,8 +17,9 @@ Menu program:
 6. Laporan
 0. Keluar
 
-Data awal kosong dari kode. Data motor dan transaksi diisi lokal saat
-program berjalan, lewat menu Tambah Motor dan Sewa Motor. Tanggal hari
+Data awal ada 3 motor contoh: Honda Beat, Yamaha NMAX, Honda Vario,
+semuanya Tersedia. Motor lain dan transaksi diisi lokal saat program
+berjalan, lewat menu Tambah Motor dan Sewa Motor. Tanggal hari
 ini diinput sekali di awal program. Setiap membuka menu, layar otomatis
 dibersihkan dulu.
 
@@ -29,11 +30,11 @@ Tersedia dan Disewa.
 
 | Orang | Nama | Baris di `main.cpp` | Bagian kode | Bagian laporan |
 |---|---|---|---|---|
-| 1 |  | 1–189 dan 584–630 | Fondasi, data array, fungsi bantu, judul, menu utama, input tanggal | Pendahuluan dan latar belakang |
-| 2 |  | 190–314 | Dashboard | Perancangan dan flowchart |
-| 3 |  | 315–363 | Tabel Armada | Implementasi Dashboard dan Tabel |
-| 4 |  | 364–470 | Sewa Motor | Implementasi Sewa, Kembali, Tambah, Laporan |
-| 5 |  | 471–583 | Kembalikan, Tambah Motor, Laporan | Pengujian, kesimpulan, merapikan gabungan laporan |
+| 1 |  | 1–190 dan 585–630 | Fondasi, data array, fungsi bantu, judul, menu utama, input tanggal | Pendahuluan dan latar belakang |
+| 2 |  | 191–315 | Dashboard | Perancangan dan flowchart |
+| 3 |  | 316–364 | Tabel Armada | Implementasi Dashboard dan Tabel |
+| 4 |  | 365–471 | Sewa Motor | Implementasi Sewa, Kembali, Tambah, Laporan |
+| 5 |  | 472–584 | Kembalikan, Tambah Motor, Laporan | Pengujian, kesimpulan, merapikan gabungan laporan |
 
 Nomor baris mengikuti `main.cpp` versi sekarang, total 630 baris.
 Semua baris 1–599 terbagi habis ke lima orang, tidak ada yang dobel
@@ -47,7 +48,7 @@ yang sesuai.
 
 ## Orang 1 — Fondasi dan Menu Utama
 
-Baris: 1–189 dan 584–630
+Baris: 1–190 dan 585–630
 
 Nama:
 
@@ -65,8 +66,8 @@ Alur penjelasan:
 1. Data disimpan di array paralel. Indeks yang sama berarti motor atau
    transaksi yang sama, contohnya `namaMotor[0]`, `platMotor[0]`, dan
    `tarifMotor[0]` adalah motor pertama.
-2. Data awal sengaja kosong. `jumlahMotor` dan `jumlahTransaksi` mulai
-   dari 0, isinya bertambah saat program berjalan.
+2. Data awal ada 3 motor contoh, `jumlahMotor` mulai dari 3.
+   `jumlahTransaksi` mulai dari 0, isinya bertambah saat program berjalan.
 3. `bacaAngka()` membaca ketikan sebagai teks lalu mengubahnya jadi
    angka per karakter. Kalau ada huruf, hasilnya -1 dan program tidak
    crash.
@@ -83,8 +84,8 @@ Pertanyaan dosen yang mungkin muncul:
 
 - Kenapa tidak pakai struct? Materi semester ini array dan fungsi, jadi
   data satu motor disimpan di beberapa array dengan indeks yang sama.
-- Kenapa data awal kosong? Supaya program benar-benar dipakai dari nol,
-  data diisi lewat menu Tambah Motor dan Sewa Motor.
+- Kenapa ada motor contoh? Biar pas ngetes tidak usah ngisi terus,
+  motor lain tetap diisi lewat menu Tambah Motor.
 - Kalau pengguna mengetik huruf di menu? `bacaAngka()` mengembalikan
   -1, masuk ke pilihan tidak valid, program tetap jalan.
 - Kapasitas datanya berapa? 50 motor dan 100 transaksi, dibatasi
@@ -96,7 +97,7 @@ Bagian laporan: pendahuluan dan latar belakang.
 
 ## Orang 2 — Dashboard
 
-Baris: 190–314
+Baris: 191–315
 
 Nama:
 
@@ -128,8 +129,8 @@ Pertanyaan dosen yang mungkin muncul:
 
 - Kenapa tanggal diubah jadi satu angka? Supaya gampang dibandingkan,
   angka yang lebih besar berarti tanggal yang lebih akhir.
-- Kalau data masih kosong? Semua angka 0 dan ada pesan untuk mengisi
-  lewat menu Tambah Motor.
+- Dashboard pas baru dibuka? Langsung ada 3 motor contoh, semuanya
+  Tersedia, pemasukan masih Rp0.
 - Status motor ada apa saja? Hanya Tersedia dan Disewa.
 
 Bagian laporan: perancangan dan flowchart.
@@ -138,7 +139,7 @@ Bagian laporan: perancangan dan flowchart.
 
 ## Orang 3 — Tabel Armada
 
-Baris: 315–363
+Baris: 316–364
 
 Nama:
 
@@ -156,8 +157,7 @@ Alur penjelasan:
 2. Penyewa dan tanggal kembali diambil dari transaksi aktif motor itu
    lewat `cariTransaksiAktif()`, yang mencari satu per satu di array
    transaksi. Kalau motor tidak sedang disewa, kolomnya tanda `-`.
-3. Kalau belum ada motor, tabel kosong dan ada pesan untuk mengisi
-   lewat menu Tambah Motor.
+3. Pas baru dibuka tabel langsung menampilkan 3 motor contoh.
 
 Materi yang ditunjukkan: array, perulangan, percabangan, fungsi.
 Catatan: fitur cari nama dan urutkan tarif sudah dihapus biar tidak
@@ -171,8 +171,7 @@ Pertanyaan dosen yang mungkin muncul:
   langsung tampil sekaligus.
 - Penyewa dan tanggal kembali diambil dari mana? Dari transaksi yang
   masih aktif untuk motor itu, dicari pakai `cariTransaksiAktif()`.
-- Kalau data masih kosong? Tabel kosong, total 0 motor, ada pesan
-  untuk mengisi lewat menu Tambah Motor.
+- Tabel pas baru dibuka? Langsung ada Beat, NMAX, Vario, total 3 motor.
 
 Bagian laporan: implementasi Dashboard dan Tabel.
 
@@ -180,7 +179,7 @@ Bagian laporan: implementasi Dashboard dan Tabel.
 
 ## Orang 4 — Sewa Motor
 
-Baris: 364–470
+Baris: 365–471
 
 Nama:
 
@@ -223,7 +222,7 @@ Bagian laporan: implementasi Sewa, Kembali, Tambah, dan Laporan.
 
 ## Orang 5 — Kembalikan, Tambah Motor, dan Laporan
 
-Baris: 471–583
+Baris: 472–584
 
 Nama:
 
@@ -265,7 +264,7 @@ Bagian laporan: pengujian, kesimpulan, dan merapikan gabungan laporan.
 
 - Tiap orang membaca dan memahami bagiannya sebelum presentasi, dan
   tetap membaca bagian lain secara umum supaya nyambung saat ditanya.
-- Latihan menjalankan program dari data kosong: tambah motor, sewa,
+- Latihan menjalankan program dari 3 motor contoh: tambah motor, sewa,
   cek Dashboard dan Tabel, kembalikan dengan denda, cek Laporan.
 - Compile dan uji alur penuh sebelum kumpul:
   `g++ -std=c++17 -O2 -Wall -Wextra -o main main.cpp` lalu `./main`
