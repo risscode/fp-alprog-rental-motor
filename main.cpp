@@ -1,35 +1,14 @@
 // final project alprog kelompok 5
 // program rental motor sederhana
 // pakai fungsi, array, perulangan, sama percabangan
-// ============================================================
-// CARA MEMBACA FILE INI BUAT BELAJAR
-// Program dibagi 5 bagian, ditandai komentar BAGIAN 1 sampai 5.
-// Urutan bacanya enak dari atas ke bawah:
-//   data global -> fungsi bantu -> dashboard -> tabel -> sewa
-//   -> kembali/kelola/laporan -> menu utama (main) paling bawah.
-// main() sengaja di bawah, karena semua fungsi yang dipanggil
-// menu utama harus sudah ditulis duluan di atasnya.
-// ============================================================
-// iostream itu library buat cout (nampilin) dan cin/scanf (input).
 #include <iostream>
 using namespace std;
 
 // tanggal hari ini diisi pas program baru dibuka
-// Tanggal hari ini disimpan di variabel global, artinya bisa
-// dibaca semua fungsi. Diisi sekali di main() pas program dibuka,
-// terus dipakai buat tanggal mulai sewa dan jadwal dashboard.
-// Contoh isinya: hariIni=30, bulanIni=12, tahunIni=2026.
 int hariIni;
 int bulanIni;
 int tahunIni;
 
-// Tiga array di bawah ini isinya tetap, tidak berubah selama
-// program jalan. Indeksnya mulai dari 0, jadi bulan 1 (Januari)
-// ada di indeks 0. Makanya di kode sering ada [bulan - 1].
-// namaBulan buat nulis bulan lengkap, bulanPendek buat singkatan,
-// hariDalamBulan buat tahu satu bulan ada berapa hari.
-// Februari ditulis 28, nanti kalau kabisat diubah jadi 29
-// di fungsi jumlahHari().
 string namaBulan[12] = {"Januari", "Februari", "Maret", "April", "Mei", "Juni",
     "Juli", "Agustus", "September", "Oktober", "November", "Desember"};
 int hariDalamBulan[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
@@ -39,17 +18,6 @@ string bulanPendek[12] = {"Jan", "Feb", "Mar", "Apr", "Mei", "Jun",
 // data motor, nomor urutnya sama
 // jadi namaMotor[0] sama platMotor[0] itu motor yang sama
 // motor contoh biar nggak ngisi terus pas ngetes
-// ARRAY PARALEL DATA MOTOR (ini materi array yang paling penting)
-// Satu motor datanya dipecah ke 4 array, tapi indeksnya sama.
-// Contoh motor pertama (indeks 0):
-//   namaMotor[0]   = "Honda Beat"
-//   platMotor[0]   = "AB 1234 XY"
-//   tarifMotor[0]  = 75000        (rupiah per hari)
-//   statusMotor[0] = "Tersedia"   (atau "Disewa")
-// Jadi kalau mau ambil data motor ke-i, ambil semua array di [i].
-// Kapasitasnya 50 motor. jumlahMotor = berapa yang sudah terisi,
-// mulai dari 3 karena ada 3 motor contoh. Slot indeks 3 sampai 49
-// masih kosong, diisi lewat menu Kelola Motor.
 string namaMotor[50] = {"Honda Beat", "Yamaha NMAX", "Honda Vario"};
 string platMotor[50] = {"AB 1234 XY", "AB 5678 AB", "AB 9012 CD"};
 int tarifMotor[50] = {75000, 120000, 90000};
@@ -57,17 +25,6 @@ string statusMotor[50] = {"Tersedia", "Tersedia", "Tersedia"};
 int jumlahMotor = 3;
 
 // data sewa juga kosong, nanti nambah sendiri kalau ada yang nyewa
-// ARRAY PARALEL DATA TRANSAKSI, sama idenya dengan data motor.
-// Satu transaksi sewa datanya dipecah ke banyak array, indeks sama.
-// Contoh transaksi pertama (indeks 0) sesudah Budi sewa Beat 3 hari:
-//   namaPenyewa[0]="Budi", motorDisewa[0]=0 (indeks motornya),
-//   namaMotorDisewa[0]="Honda Beat", lamaSewa[0]=3,
-//   tgl/bln/thnSewa = tanggal mulai, tgl/bln/thnKembali = kembali,
-//   totalBayar[0]=213750, denda[0]=0, masihAktif[0]=true.
-// masihAktif true artinya motor belum dikembalikan.
-// Kapasitas 100 transaksi, jumlahTransaksi mulai 0 lalu nambah
-// satu tiap ada sewa berhasil. Data cuma hidup di memori,
-// program ditutup datanya hilang karena belum pakai file.
 string namaPenyewa[100];
 int motorDisewa[100];
 // nama motornya disimpan juga di transaksi
@@ -85,21 +42,9 @@ int denda[100];
 bool masihAktif[100];
 int jumlahTransaksi = 0;
 
-// ============================================================
-// BAGIAN 1: FUNGSI BANTU SAMA MENU UTAMA (Orang 1)
-// Isinya alat-alat kecil yang dipakai semua menu: baca input,
-// ubah angka jadi teks, format rupiah, bersihin layar, judul.
-// Dibuat jadi fungsi biar tidak nulis ulang kode yang sama
-// di tiap menu. Ini contoh materi FUNGSI.
-// ============================================================
 // ===== BAGIAN 1: FUNGSI BANTU SAMA MENU UTAMA =====
 
 // hitung panjang teksnya manual, dihitung satu-satu hurufnya
-// Tugas: hitung berapa huruf di dalam teks.
-// Parameter: teks yang mau dihitung. Hasil: jumlah hurufnya.
-// Cara kerja: jalan dari indeks 0 sampai ketemu '\0' (tanda
-// akhir teks). Contoh panjangTeks("Beat") hasilnya 4.
-// Sengaja manual pakai perulangan, tidak pakai .length().
 int panjangTeks(string teks) {
     int jumlah = 0;
     while (teks[jumlah] != '\0') {
@@ -109,21 +54,12 @@ int panjangTeks(string teks) {
 }
 
 // cek panjang teksnya pas apa nggak, minimal 1 huruf
-// Tugas: cek panjang teks masuk akal apa tidak.
-// Hasil true kalau panjangnya 1 sampai maks huruf.
-// Dipakai buat validasi nama penyewa (maks 20), nama motor (20),
-// dan plat (12), biar kosong atau kepanjangan ditolak.
 bool panjangPas(string teks, int maks) {
     return panjangTeks(teks) >= 1 && panjangTeks(teks) <= maks;
 }
 
 // cetak teks terus ditambah spasi di belakangnya
 // biar kolom tabelnya lurus, lebarnya diatur sendiri
-// Tugas: cetak teks lalu tambahkan spasi sampai lebarnya pas.
-// Ini pengganti setw, dibuat manual pakai perulangan.
-// Contoh cetakRata("Beat", 16) mencetak "Beat" + 12 spasi,
-// jadi kolom tabel berikutnya mulai di posisi yang sama terus.
-// Kalau teksnya lebih panjang dari lebar, spasi tidak ditambah.
 void cetakRata(string teks, int lebar) {
     cout << teks;
     for (int i = panjangTeks(teks); i < lebar; i++) {
@@ -133,13 +69,6 @@ void cetakRata(string teks, int lebar) {
 
 // buat baca ketikan user, dibaca satu-satu hurufnya sampai enter
 // jadi nama yang ada spasinya tetap bisa, contoh Honda Beat
-// Tugas: tampilkan pesan, lalu baca satu baris ketikan user.
-// Parameter: pesan prompt, contoh "  Nama penyewa : ".
-// Hasil: teks yang diketik user, tanpa Enter di ujungnya.
-// Dibaca huruf demi huruf pakai scanf("%c") sampai ketemu '\n'
-// (Enter), makanya nama berspasi seperti "Honda Beat" bisa masuk.
-// Kalau input habis (EOF) dan belum ada huruf, hasilnya "0"
-// biar program tidak nyangkut di perulangan tanpa akhir.
 string bacaTeks(string pesan) {
     string teks = "";
     char huruf;
@@ -158,15 +87,6 @@ string bacaTeks(string pesan) {
 
 // buat baca angka, kalau user ngetik huruf hasilnya -1
 // jadi programnya nggak langsung error
-// Tugas: baca ketikan user lalu ubah jadi angka int.
-// Hasil: angkanya, atau -1 kalau ketikannya bukan angka.
-// Cara kerja: baca sebagai teks dulu, lalu tiap karakter dicek
-// harus '0' sampai '9'. Mengubahnya pakai rumus angka*10+digit,
-// contoh ketik "123": 0*10+1=1, 1*10+2=12, 12*10+3=123.
-// Digit dari karakter didapat dari teks[i]-'0', karena kode
-// karakter '0'..'9' urut. Panjang dibatasi 7 digit biar tidak
-// overflow. Karena hasil -1, menu yang diketik huruf akan
-// jatuh ke pilihan tidak valid, program tidak crash.
 int bacaAngka(string pesan) {
     string teks = bacaTeks(pesan);
     int panjang = panjangTeks(teks);
@@ -185,13 +105,6 @@ int bacaAngka(string pesan) {
 
 // ubah angka jadi teks manual
 // digitnya diambil satu-satu dari belakang, terus disusun lagi
-// Tugas: ubah angka jadi teks, kebalikan bacaAngka().
-// Contoh angkaJadiTeks(75000) hasilnya "75000".
-// Cara kerja: ambil digit terakhir pakai angka%10 (sisa bagi 10),
-// ubah jadi karakter pakai '0'+digit, taruh di depan teks,
-// lalu angka dibagi 10. Diulang sampai angka habis.
-// Contoh 75: digit 5 -> teks "5", angka 7 -> digit 7 -> "75".
-// Sengaja manual, tidak pakai to_string().
 string angkaJadiTeks(long long angka) {
     if (angka == 0) {
         return "0";
@@ -207,11 +120,6 @@ string angkaJadiTeks(long long angka) {
 
 // biar angka uangnya ada titiknya, contoh 100000 jadi Rp100.000
 // titiknya disisipkan manual sambil nyalin hurufnya satu-satu
-// Tugas: format angka jadi uang, contoh 213750 jadi "Rp213.750".
-// Cara kerja: angka diubah jadi teks, lalu disalin huruf demi
-// huruf. Sisa huruf di belakang dihitung, kalau sisanya kelipatan
-// 3 dan bukan 0, disisipi titik. Jadi titik muncul tiap 3 digit
-// dari kanan, seperti penulisan rupiah biasa.
 string rupiah(long long angka) {
     string teks = angkaJadiTeks(angka);
     string hasil = "";
@@ -228,11 +136,6 @@ string rupiah(long long angka) {
 
 // huruf besar diubah jadi huruf kecil semua
 // ini dipakai buat cek plat
-// Tugas: ubah semua huruf besar jadi huruf kecil.
-// Contoh hurufKecil("AB 1234 XY") hasilnya "ab 1234 xy".
-// Cara kerja: karakter 'A'..'Z' ditambah 32, karena jarak kode
-// huruf besar ke huruf kecil memang 32. Dipakai buat cek plat
-// duplikat biar "ab 1234 xy" dan "AB 1234 XY" dianggap sama.
 string hurufKecil(string teks) {
     int panjang = panjangTeks(teks);
     for (int i = 0; i < panjang; i++) {
@@ -246,24 +149,17 @@ string hurufKecil(string teks) {
 // bersihin layar tiap buka menu
 // caranya cetak baris kosong banyak-banyak
 // jadi tulisan lama terdorong ke atas
-// Tugas: bikin layar terlihat bersih tiap buka menu.
-// Caranya cetak 50 baris kosong, tulisan lama terdorong ke atas.
-// Ini bukan perintah clear asli, tulisan lama masih bisa
-// di-scroll ke atas. Dipilih biar tidak pakai system("cls").
 void bersihkanLayar() {
     for (int i = 0; i < 50; i++) {
         cout << "\n";
     }
 }
 
-// Tugas: cetak garis pemisah 80 tanda sama dengan.
 void garis() {
     cout << "================================================================================\n";
 }
 
 // judul di atas tiap menu
-// Tugas: kepala tiap menu, layar dibersihkan lalu judul dicetak
-// di antara dua garis. Semua menu memanggil fungsi ini duluan.
 void judulLayar(string judul) {
     bersihkanLayar();
     garis();
@@ -272,9 +168,6 @@ void judulLayar(string judul) {
 }
 
 // judul besar di menu utama
-// Tugas: cetak judul besar RENTAL MOTOR di menu utama.
-// Huruf besarnya digambar pakai karakter blok, dicetak baris
-// demi baris pakai cout biasa.
 void tampilJudul() {
     cout << "██████╗ ███████╗███╗   ██╗████████╗ █████╗ ██╗\n";
     cout << "██╔══██╗██╔════╝████╗  ██║╚══██╔══╝██╔══██╗██║\n";
@@ -296,11 +189,6 @@ void tampilJudul() {
 
 // satu bulan itu berapa hari
 // februari kalau tahun kabisat jadi 29
-// Tugas: jawab satu bulan itu berapa hari.
-// Parameter bulan 1-12 dan tahunnya. Hasil jumlah harinya.
-// Februari tahun kabisat (tahun habis dibagi 4) jadi 29 hari,
-// bulan lain ambil dari array hariDalamBulan[bulan-1].
-// Dipakai buat validasi tanggal dan hitung tanggal kembali.
 int jumlahHari(int bulan, int tahun) {
     if (bulan == 2 && tahun % 4 == 0) {
         return 29;
@@ -308,36 +196,20 @@ int jumlahHari(int bulan, int tahun) {
     return hariDalamBulan[bulan - 1];
 }
 
-// ============================================================
-// BAGIAN 2: DASHBOARD (Orang 2)
-// Layar ringkasan: kotak total/tersedia/disewa, pemasukan,
-// jadwal hari ini, jadwal kembali terdekat (bubble sort),
-// dan batang ketersediaan armada.
-// ============================================================
 // ===== BAGIAN 2: DASHBOARD =====
 
 // tanggal ditulis pendek aja, contohnya 25 Des 2026
-// Tugas: tulis tanggal pendek, contoh 30,12,2026 jadi
-// "30 Des 2026". Bulan diambil dari bulanPendek[bln-1].
 string tanggalSingkat(int tgl, int bln, int thn) {
     return angkaJadiTeks(tgl) + " " + bulanPendek[bln - 1] + " " + angkaJadiTeks(thn);
 }
 
 // tanggal diubah jadi satu angka biar gampang dibandingin
 // contoh 27 desember 2026 jadi 20261227
-// Tugas: ubah tanggal jadi satu angka biar gampang dibandingkan.
-// Rumusnya tahun*10000 + bulan*100 + tanggal.
-// Contoh 2 Jan 2027 jadi 20270102, 30 Des 2026 jadi 20261230.
-// Angka lebih besar berarti tanggal lebih akhir, jadi urutan
-// jadwal tinggal membandingkan angka ini.
 int kodeTanggal(int tgl, int bln, int thn) {
     return thn * 10000 + bln * 100 + tgl;
 }
 
 // hitung ada berapa motor yang statusnya sama
-// Tugas: hitung berapa motor yang statusnya sama dengan parameter.
-// Cara kerja: perulangan cek statusMotor[i] satu per satu,
-// kalau sama, penghitung nambah. Ini pola hitung pakai array.
 int hitungStatus(string status) {
     int jumlah = 0;
     for (int i = 0; i < jumlahMotor; i++) {
@@ -349,9 +221,6 @@ int hitungStatus(string status) {
 }
 
 // jumlah semua uang yang masuk, dari sewa ditambah denda
-// Tugas: jumlahkan semua uang masuk dari semua transaksi.
-// Tiap transaksi menyumbang totalBayar + denda. Pakai long long
-// biar jumlahnya tidak overflow kalau transaksinya banyak.
 long long hitungPemasukan() {
     long long total = 0;
     for (int i = 0; i < jumlahTransaksi; i++) {
@@ -361,10 +230,6 @@ long long hitungPemasukan() {
 }
 
 // ini buat nampilin dashboard
-// Tugas: tampilkan seluruh layar Dashboard.
-// Langkahnya: judul, tanggal hari ini, tiga kotak ringkasan,
-// total pemasukan, jadwal sewa hari ini, jadwal kembali
-// terdekat, lalu batang ketersediaan.
 void tampilDashboard() {
     judulLayar("DASHBOARD");
     cout << "  Hari ini: " << hariIni << " " << namaBulan[bulanIni - 1] << " " << tahunIni << "\n\n";
@@ -385,11 +250,6 @@ void tampilDashboard() {
     }
     cout << "\n";
 
-    // Jadwal hari ini: cari transaksi yang tanggal sewanya
-    // sama persis dengan tanggal hari ini. adaJadwal jadi penanda,
-    // kalau tetap 0 berarti tidak ada jadwal, cetak pesan kosong.
-    // Nama motor diambil dari namaMotorDisewa, bukan namaMotor,
-    // biar tetap benar walau motornya sudah dihapus.
     // cek ada jadwal apa aja hari ini
     cout << "  JADWAL HARI INI\n";
     int adaJadwal = 0;
@@ -405,13 +265,6 @@ void tampilDashboard() {
     }
 
     cout << "\n  JADWAL KEMBALI TERDEKAT\n";
-    // Jadwal kembali terdekat, ini bagian BUBBLE SORT:
-    // 1) kumpulkan nomor transaksi yang masih aktif ke urutan[].
-    // 2) bandingkan dua tanggal kembali yang bersebelahan,
-    //    kalau yang kiri lebih akhir dari kanan, tukar posisinya.
-    // 3) ulangi sampai yang paling dekat naik ke depan.
-    // Yang ditukar cuma nomor urutannya, data transaksi aslinya
-    // tidak dipindah, jadi aman.
     // ambil transaksi yang masih jalan, terus diurutkan pakai bubble sort
     int urutan[100];
     int tampil = 0;
@@ -441,10 +294,6 @@ void tampilDashboard() {
         cout << "  (tidak ada motor yang disewa)\n";
     }
 
-    // Batang ketersediaan: panjang batang 20 kotak.
-    // isi = jumlah status ini * 20 / jumlahMotor, jadi sebanding.
-    // Contoh 2 dari 3 tersedia: 2*20/3 = 13 kotak '#', sisanya '-'.
-    // Dicek jumlahMotor>0 dulu biar tidak membagi dengan nol.
     // gambar batang ketersediaan motornya
     cout << "\n  KETERSEDIAAN ARMADA\n";
     string daftarStatus[2] = {"Tersedia", "Disewa"};
@@ -468,20 +317,10 @@ void tampilDashboard() {
     garis();
 }
 
-// ============================================================
-// BAGIAN 3: TABEL ARMADA (Orang 3)
-// Tabel semua motor langsung tampil, tanpa submenu cari/urut.
-// Kolom penyewa dan kembali diambil dari transaksi aktif.
-// ============================================================
 // ===== BAGIAN 3: TABEL ARMADA =====
 
 // cari motor ini lagi disewa siapa
 // kalau nggak ada yang nyewa hasilnya -1
-// Tugas: cari transaksi aktif milik motor nomor indeks ini.
-// Parameter motor = indeks motor (0 untuk motor pertama).
-// Hasil: indeks transaksinya, atau -1 kalau tidak sedang disewa.
-// Cara kerja: cek transaksi satu per satu (linear search),
-// cocok kalau masihAktif dan motorDisewa-nya sama.
 int cariTransaksiAktif(int motor) {
     for (int i = 0; i < jumlahTransaksi; i++) {
         if (masihAktif[i] && motorDisewa[i] == motor) {
@@ -492,11 +331,6 @@ int cariTransaksiAktif(int motor) {
 }
 
 // tabelnya langsung nampilin semua motor
-// Tugas: cetak tabel semua motor.
-// Tiap baris: ID (indeks+1, karena manusia mulai dari 1),
-// nama, plat, tarif, status, penyewa, tanggal kembali.
-// Penyewa/kembali isinya "-" kalau motor tidak disewa.
-// Lebar kolom diatur cetakRata biar lurus.
 void tampilTabel() {
     judulLayar("TABEL ARMADA");
     cout << "  ";
@@ -532,22 +366,9 @@ void tampilTabel() {
     cout << "  Total " << jumlahMotor << " motor\n";
 }
 
-// ============================================================
-// BAGIAN 4: SEWA MOTOR + STRUK PDF (Orang 4)
-// Alur sewa: tampilkan motor tersedia, pilih nomor, isi nama
-// dan lama, hitung diskon, simpan transaksi, status jadi
-// Disewa, cetak struk di layar, lalu struk dibuat jadi PDF.
-// ============================================================
 // ===== BAGIAN 4: SEWA MOTOR =====
 
 // hitung tanggal kembali dari tanggal sewa ditambah lama sewa
-// Tugas: hitung tanggal kembali transaksi ke-t.
-// Rumus dasarnya tanggal sewa + lama sewa. Kalau hasilnya lewat
-// akhir bulan, kurangi jumlah hari bulan itu dan bulan maju satu,
-// diulang sampai tanggalnya valid. Kalau bulan lewat 12,
-// balik ke Januari dan tahun nambah satu.
-// Contoh sewa 30 Des 2026 selama 3 hari: 30+3=33, Desember 31
-// hari, 33-31=2, bulan 13 jadi Januari tahun 2027. Hasil 2 Jan 2027.
 void hitungTanggalKembali(int t) {
     int tgl = tglSewa[t] + lamaSewa[t];
     int bln = blnSewa[t];
@@ -567,10 +388,6 @@ void hitungTanggalKembali(int t) {
 }
 
 // diskonnya, sewa 3 hari dapat 5 persen, 7 hari dapat 10 persen
-// Tugas: tentukan persen diskon dari lama sewa.
-// 7 hari atau lebih dapat 10%, 3 hari atau lebih dapat 5%,
-// di bawah itu 0%. Urutan cek dari yang terbesar dulu,
-// karena sewa 7 hari juga memenuhi syarat >=3.
 int persenDiskon(int lama) {
     if (lama >= 7) {
         return 10;
@@ -581,16 +398,6 @@ int persenDiskon(int lama) {
     return 0;
 }
 
-// Tugas: buat file PDF dari isi struk.
-// Parameter nama = nama file PDF, hasil = isi struknya.
-// Cara kerja meniru contoh: isi struk dibungkus HTML ukuran
-// kertas 80x100mm, lalu browser dibuka tanpa tampilan
-// (--headless) dan diperintah cetak jadi PDF (--print-to-pdf).
-// Di Windows browsernya Edge, di Linux dicoba chromium,
-// google-chrome, lalu brave. #ifdef _WIN32 memilih perintah
-// sesuai sistem operasi pas compile.
-// system() menjalankan perintah itu, .c_str() mengubah string
-// jadi teks gaya C yang diminta system(). Status 0 = berhasil.
 // fungsi membuat PDF ukuran struk
 // caranya browser dibuka tanpa tampilan, terus dicetak jadi PDF
 // ini satu-satunya tempat system dan c_str dipakai, ngikutin contohnya
@@ -637,12 +444,6 @@ void buatPDF(string nama, string hasil) {
     }
 }
 
-// Tugas: susun isi struk transaksi ke-t lalu buat PDF-nya.
-// Parameter subtotal dan potongan dikirim dari sewaMotor()
-// karena dua angka itu tidak disimpan di array transaksi.
-// Isi struk disambung pakai +=, tiap baris diakhiri <br>
-// (baris baru di HTML). Nama file mengikuti nomor transaksi:
-// transaksi indeks 0 jadi struk-sewa-1.pdf, dan seterusnya.
 // isi struk sewanya disusun di sini, terus dibuat jadi PDF
 void cetakStrukPDF(int t, int subtotal, int potongan) {
     string hasil;
@@ -668,16 +469,6 @@ void cetakStrukPDF(int t, int subtotal, int potongan) {
     buatPDF("struk-sewa-" + angkaJadiTeks(t + 1) + ".pdf", hasil);
 }
 
-// Tugas: menu Sewa Motor, ini alur paling panjang.
-// Langkahnya: cek kapasitas dan ada motor tersedia, tampilkan
-// pilihan, validasi nomor motor, nama, dan lama sewa, hitung
-// subtotal = tarif * lama, potongan = subtotal * persen / 100,
-// total = subtotal - potongan. Contoh Beat Rp75.000 x 3 hari:
-// subtotal Rp225.000, diskon 5% = Rp11.250, total Rp213.750.
-// Lalu transaksi disimpan di indeks jumlahTransaksi (slot kosong
-// berikutnya), status motor jadi Disewa, jumlahTransaksi nambah,
-// struk dicetak dan PDF dibuat. Kalau ada validasi gagal,
-// fungsi langsung return dan tidak ada data yang berubah.
 // menu buat nyewa motor
 void sewaMotor() {
     judulLayar("SEWA MOTOR");
@@ -754,19 +545,8 @@ void sewaMotor() {
     cetakStrukPDF(t, subtotal, potongan);
 }
 
-// ============================================================
-// BAGIAN 5: KEMBALIKAN, KELOLA MOTOR, LAPORAN (Orang 5)
-// Kembalikan menghitung denda, Kelola isinya tambah dan hapus
-// motor dalam satu sub menu, Laporan merangkum semuanya.
-// ============================================================
 // ===== BAGIAN 5: KEMBALIKAN, KELOLA MOTOR, LAPORAN =====
 
-// Tugas: menu Kembalikan Motor.
-// Tampilkan transaksi aktif, user pilih nomor transaksi dan isi
-// telat berapa hari. Denda = telat * Rp25.000, contoh telat 2
-// hari dendanya Rp50.000. Sesudah itu masihAktif jadi false dan
-// status motor balik Tersedia, jadi bisa disewa lagi.
-// Transaksi yang sudah selesai ditolak biar tidak dobel.
 // menu buat ngembaliin motor
 void kembalikanMotor() {
     judulLayar("KEMBALIKAN MOTOR");
@@ -807,17 +587,6 @@ void kembalikanMotor() {
     cout << "  BERHASIL: " << namaMotor[motorDisewa[t]] << " kembali. Denda " << rupiah(denda[t]) << "\n";
 }
 
-// Tugas: menu Kelola Motor, tambah dan hapus jadi satu.
-// Sub menu 1 tambah: nama, plat, tarif divalidasi, plat tidak
-// boleh dobel (dicek huruf kecil semua), motor baru disimpan di
-// indeks jumlahMotor lalu jumlahMotor nambah. Ketik 0 di nama
-// artinya batal kembali. Sub menu 2 hapus: motor Disewa tidak
-// bisa dihapus. Menghapus caranya geser motor di bawahnya naik
-// satu per satu menimpa yang dihapus, lalu jumlahMotor kurang.
-// Nomor motor di transaksi lama yang lebih besar dari yang
-// dihapus ikut dikurangi satu, biar tetap menunjuk motor yang
-// sama sesudah geser. Nama di riwayat aman karena disimpan
-// sendiri di namaMotorDisewa.
 // menu kelola motor, isinya tambah sama hapus motor jadi satu
 void kelolaMotor() {
     judulLayar("KELOLA MOTOR");
@@ -883,11 +652,6 @@ void kelolaMotor() {
     }
 }
 
-// Tugas: menu Laporan.
-// Atasnya ringkasan: motor tersedia/disewa, jumlah transaksi,
-// aktif, selesai (total - aktif), dan total pemasukan.
-// Bawahnya riwayat semua transaksi satu baris per transaksi,
-// statusnya Aktif atau Selesai dari masihAktif.
 // menu laporan, isinya ringkasan sama riwayat sewa
 void tampilLaporan() {
     int aktif = 0;
@@ -922,20 +686,9 @@ void tampilLaporan() {
     garis();
 }
 
-// ============================================================
-// MENU UTAMA (Orang 1)
-// main() itu pintu masuk program. Tugasnya dua: tanya tanggal
-// hari ini sampai valid, lalu putar menu utama sampai user
-// memilih 0. Pilihan menu dicabang pakai switch, tiap case
-// memanggil fungsi menu bagiannya masing-masing.
-// ============================================================
 // ===== MENU UTAMA =====
 
 int main() {
-    // Tanggal ditanya berulang sampai valid: tahun 2026-2100,
-    // bulan 1-12, tanggal 1 sampai jumlah hari bulan itu.
-    // jumlahHari() yang menentukan batas tanggalnya, jadi
-    // 31 Februari atau 29 Februari bukan kabisat ditolak.
     // tanya tanggal hari ini dulu
     bersihkanLayar();
     tampilJudul();
@@ -951,13 +704,6 @@ int main() {
         cout << "Tanggal tidak valid, coba lagi.\n";
     }
 
-    // Perulangan menu: pilihan mulai -1 biar masuk loop pertama.
-    // Tiap putaran layar dibersihkan, judul dan menu dicetak,
-    // user memilih, switch menjalankan menu yang dipilih.
-    // Pilihan di luar 0-6 jatuh ke default, pesan tidak valid.
-    // Sesudah menu selesai, tunggu Enter dulu biar hasil menu
-    // sempat dibaca sebelum layar dibersihkan lagi.
-    // Loop berhenti hanya kalau pilihan 0.
     int pilihan = -1;
     while (pilihan != 0) {
         bersihkanLayar();
