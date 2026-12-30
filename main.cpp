@@ -53,6 +53,11 @@ int panjangTeks(string teks) {
     return jumlah;
 }
 
+// cek panjang teksnya pas apa nggak, minimal 1 huruf
+bool panjangPas(string teks, int maks) {
+    return panjangTeks(teks) >= 1 && panjangTeks(teks) <= maks;
+}
+
 // cetak teks terus ditambah spasi di belakangnya
 // biar kolom tabelnya lurus, lebarnya diatur sendiri
 void cetakRata(string teks, int lebar) {
@@ -241,7 +246,7 @@ void tampilDashboard() {
     cout << "  +------------------+------------------+------------------+\n";
     cout << "  Total pemasukan: " << rupiah(hitungPemasukan()) << "\n";
     if (jumlahMotor == 0) {
-        cout << "  Belum ada data motor. Isi dulu lewat menu 5. Tambah Motor.\n";
+        cout << "  Belum ada data motor. Isi dulu lewat menu 5. Kelola Motor.\n";
     }
     cout << "\n";
 
@@ -355,7 +360,7 @@ void tampilTabel() {
         cout << kembali << "\n";
     }
     if (jumlahMotor == 0) {
-        cout << "  Belum ada data motor. Isi dulu lewat menu 5. Tambah Motor.\n";
+        cout << "  Belum ada data motor. Isi dulu lewat menu 5. Kelola Motor.\n";
     }
     garis();
     cout << "  Total " << jumlahMotor << " motor\n";
@@ -474,7 +479,7 @@ void sewaMotor() {
     // cek dulu ada motor yang bisa disewa apa nggak
     if (hitungStatus("Tersedia") == 0) {
         cout << "  Belum ada motor yang tersedia.\n";
-        cout << "  Tambah motor dulu lewat menu 5. Tambah Motor.\n";
+        cout << "  Tambah motor dulu lewat menu 5. Kelola Motor.\n";
         return;
     }
     for (int i = 0; i < jumlahMotor; i++) {
@@ -494,7 +499,7 @@ void sewaMotor() {
         return;
     }
     string penyewa = bacaTeks("  Nama penyewa : ");
-    if (panjangTeks(penyewa) == 0 || panjangTeks(penyewa) > 20) {
+    if (!panjangPas(penyewa, 20)) {
         cout << "  GAGAL: nama harus 1-20 karakter.\n";
         return;
     }
@@ -540,7 +545,7 @@ void sewaMotor() {
     cetakStrukPDF(t, subtotal, potongan);
 }
 
-// ===== BAGIAN 5: KEMBALIKAN, TAMBAH, HAPUS MOTOR, LAPORAN =====
+// ===== BAGIAN 5: KEMBALIKAN, KELOLA MOTOR, LAPORAN =====
 
 // menu buat ngembaliin motor
 void kembalikanMotor() {
@@ -582,91 +587,69 @@ void kembalikanMotor() {
     cout << "  BERHASIL: " << namaMotor[motorDisewa[t]] << " kembali. Denda " << rupiah(denda[t]) << "\n";
 }
 
-// menu buat nambah motor baru
-void tambahMotor() {
-    judulLayar("TAMBAH MOTOR");
-    if (jumlahMotor >= 50) {
-        cout << "  GAGAL: data motor penuh.\n";
-        return;
-    }
-    string nama = bacaTeks("  Nama motor (ketik 0 buat kembali) : ");
-    if (nama == "0") {
+// menu kelola motor, isinya tambah sama hapus motor jadi satu
+void kelolaMotor() {
+    judulLayar("KELOLA MOTOR");
+    cout << "  1. Tambah Motor\n  2. Hapus Motor\n  0. Kembali\n";
+    int pilihan = bacaAngka("  Pilih (0-2) : ");
+    if (pilihan == 0) {
         cout << "  Kembali ke menu utama.\n";
         return;
     }
-    if (panjangTeks(nama) == 0 || panjangTeks(nama) > 20) {
-        cout << "  GAGAL: nama harus 1-20 karakter.\n";
-        return;
-    }
-    string plat = bacaTeks("  Plat nomor : ");
-    if (panjangTeks(plat) == 0 || panjangTeks(plat) > 12) {
-        cout << "  GAGAL: plat harus 1-12 karakter.\n";
-        return;
-    }
-    // cek platnya sudah ada apa belum
-    for (int i = 0; i < jumlahMotor; i++) {
-        if (hurufKecil(platMotor[i]) == hurufKecil(plat)) {
-            cout << "  GAGAL: plat sudah terdaftar.\n";
-            return;
+    if (pilihan == 1) {
+        // tambah motor baru
+        if (jumlahMotor >= 50) { cout << "  GAGAL: data motor penuh.\n"; return; }
+        string nama = bacaTeks("  Nama motor (ketik 0 buat kembali) : ");
+        if (nama == "0") { cout << "  Kembali ke menu utama.\n"; return; }
+        if (!panjangPas(nama, 20)) { cout << "  GAGAL: nama harus 1-20 karakter.\n"; return; }
+        string plat = bacaTeks("  Plat nomor : ");
+        if (!panjangPas(plat, 12)) { cout << "  GAGAL: plat harus 1-12 karakter.\n"; return; }
+        // cek platnya sudah ada apa belum
+        for (int i = 0; i < jumlahMotor; i++) {
+            if (hurufKecil(platMotor[i]) == hurufKecil(plat)) { cout << "  GAGAL: plat sudah terdaftar.\n"; return; }
         }
-    }
-    int tarif = bacaAngka("  Tarif per hari : ");
-    if (tarif < 1 || tarif > 1000000) {
-        cout << "  GAGAL: tarif harus 1-1000000.\n";
-        return;
-    }
-    namaMotor[jumlahMotor] = nama;
-    platMotor[jumlahMotor] = plat;
-    tarifMotor[jumlahMotor] = tarif;
-    statusMotor[jumlahMotor] = "Tersedia";
-    jumlahMotor++;
-    cout << "  BERHASIL: motor tersimpan dengan ID " << jumlahMotor << ".\n";
-}
-
-// menu buat hapus motor dari data
-void hapusMotor() {
-    judulLayar("HAPUS MOTOR");
-    if (jumlahMotor == 0) {
-        cout << "  Belum ada data motor yang bisa dihapus.\n";
-        return;
-    }
-    for (int i = 0; i < jumlahMotor; i++) {
-        cout << "  " << i + 1 << ". ";
-        cetakRata(namaMotor[i], 16);
-        cetakRata(platMotor[i], 12);
-        cout << statusMotor[i] << "\n";
-    }
-    int motor = bacaAngka("  Nomor motor (0 buat kembali) : ");
-    if (motor == 0) {
-        cout << "  Kembali ke menu utama.\n";
-        return;
-    }
-    motor = motor - 1;
-    if (motor < 0 || motor >= jumlahMotor) {
-        cout << "  GAGAL: motor tidak ditemukan.\n";
-        return;
-    }
-    if (statusMotor[motor] == "Disewa") {
-        cout << "  GAGAL: motor sedang disewa, tidak bisa dihapus.\n";
-        return;
-    }
-    string namaDihapus = namaMotor[motor];
-    // motor di bawahnya digeser naik satu-satu
-    for (int i = motor; i < jumlahMotor - 1; i++) {
-        namaMotor[i] = namaMotor[i + 1];
-        platMotor[i] = platMotor[i + 1];
-        tarifMotor[i] = tarifMotor[i + 1];
-        statusMotor[i] = statusMotor[i + 1];
-    }
-    jumlahMotor--;
-    // nomor motor di transaksi lama ikut digeser
-    // biar tetap nunjuk motor yang sama
-    for (int i = 0; i < jumlahTransaksi; i++) {
-        if (motorDisewa[i] > motor) {
-            motorDisewa[i]--;
+        int tarif = bacaAngka("  Tarif per hari : ");
+        if (tarif < 1 || tarif > 1000000) { cout << "  GAGAL: tarif harus 1-1000000.\n"; return; }
+        namaMotor[jumlahMotor] = nama;
+        platMotor[jumlahMotor] = plat;
+        tarifMotor[jumlahMotor] = tarif;
+        statusMotor[jumlahMotor] = "Tersedia";
+        jumlahMotor++;
+        cout << "  BERHASIL: motor tersimpan dengan ID " << jumlahMotor << ".\n";
+    } else if (pilihan == 2) {
+        // hapus motor dari data
+        if (jumlahMotor == 0) { cout << "  Belum ada data motor yang bisa dihapus.\n"; return; }
+        for (int i = 0; i < jumlahMotor; i++) {
+            cout << "  " << i + 1 << ". ";
+            cetakRata(namaMotor[i], 16);
+            cetakRata(platMotor[i], 12);
+            cout << statusMotor[i] << "\n";
         }
+        int motor = bacaAngka("  Nomor motor (0 buat kembali) : ");
+        if (motor == 0) { cout << "  Kembali ke menu utama.\n"; return; }
+        motor = motor - 1;
+        if (motor < 0 || motor >= jumlahMotor) { cout << "  GAGAL: motor tidak ditemukan.\n"; return; }
+        if (statusMotor[motor] == "Disewa") { cout << "  GAGAL: motor sedang disewa, tidak bisa dihapus.\n"; return; }
+        string namaDihapus = namaMotor[motor];
+        // motor di bawahnya digeser naik satu-satu
+        for (int i = motor; i < jumlahMotor - 1; i++) {
+            namaMotor[i] = namaMotor[i + 1];
+            platMotor[i] = platMotor[i + 1];
+            tarifMotor[i] = tarifMotor[i + 1];
+            statusMotor[i] = statusMotor[i + 1];
+        }
+        jumlahMotor--;
+        // nomor motor di transaksi lama ikut digeser
+        // biar tetap nunjuk motor yang sama
+        for (int i = 0; i < jumlahTransaksi; i++) {
+            if (motorDisewa[i] > motor) {
+                motorDisewa[i]--;
+            }
+        }
+        cout << "  BERHASIL: " << namaDihapus << " sudah dihapus.\n";
+    } else {
+        cout << "  Pilihan tidak valid.\n";
     }
-    cout << "  BERHASIL: " << namaDihapus << " sudah dihapus.\n";
 }
 
 // menu laporan, isinya ringkasan sama riwayat sewa
@@ -725,24 +708,17 @@ int main() {
     while (pilihan != 0) {
         bersihkanLayar();
         tampilJudul();
-        cout << "1. Dashboard\n";
-        cout << "2. Tabel Armada\n";
-        cout << "3. Sewa Motor\n";
-        cout << "4. Kembalikan Motor\n";
-        cout << "5. Tambah Motor\n";
-        cout << "6. Laporan\n";
-        cout << "7. Hapus Motor\n";
-        cout << "0. Keluar\n";
-        pilihan = bacaAngka("Pilih menu (0-7): ");
+        cout << "1. Dashboard\n2. Tabel Armada\n3. Sewa Motor\n4. Kembalikan Motor\n";
+        cout << "5. Kelola Motor\n6. Laporan\n0. Keluar\n";
+        pilihan = bacaAngka("Pilih menu (0-6): ");
 
         switch (pilihan) {
             case 1: tampilDashboard(); break;
             case 2: tampilTabel(); break;
             case 3: sewaMotor(); break;
             case 4: kembalikanMotor(); break;
-            case 5: tambahMotor(); break;
+            case 5: kelolaMotor(); break;
             case 6: tampilLaporan(); break;
-            case 7: hapusMotor(); break;
             case 0: cout << "Terima kasih!\n"; break;
             default: cout << "Pilihan tidak valid.\n";
         }

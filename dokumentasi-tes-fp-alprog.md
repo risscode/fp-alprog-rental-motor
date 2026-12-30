@@ -1,7 +1,7 @@
 # Dokumentasi Tes Final Project Alprog — Sistem Penyewaan Motor
 
 Tanggal tes: 30 Desember 2026
-Program: `main.cpp`, 753 baris sesudah audit deadcode
+Program: `main.cpp`, 729 baris sesudah Tambah dan Hapus Motor digabung jadi menu Kelola Motor
 Penguji: Monchik sebagai tester
 
 ## Ringkasan
@@ -80,13 +80,13 @@ Tanggal hari ini yang dipakai 30 Desember 2026, kecuali disebut lain.
 | 14 | Kembalikan transaksi selesai | Transaksi 1 dua kali | Ditolak | "GAGAL: transaksi sudah selesai." | Lolos |
 | 15 | Kembalikan nomor invalid | Nomor 99 | Ditolak | "GAGAL: transaksi tidak ditemukan." | Lolos |
 | 16 | Kembalikan tanpa transaksi aktif | Menu 4 langsung | Pesan belum ada transaksi | Sesuai | Lolos |
-| 17 | Tambah motor ketik 0 | Menu 5 lalu 0 | Kembali, motor tetap 3 | Sesuai | Lolos |
+| 17 | Tambah motor ketik 0 | Menu 5, sub menu 1, lalu 0 | Kembali, motor tetap 3 | Sesuai | Lolos |
 | 18 | Tambah motor normal | Yamaha Mio, AB 9999 ZZ, 70000 | Tersimpan ID 4 | Total 4 motor | Lolos |
 | 19 | Plat duplikat huruf kecil | `ab 1234 xy` | Ditolak | "GAGAL: plat sudah terdaftar." | Lolos |
 | 20 | Tambah tarif invalid | Tarif 0 | Ditolak | "GAGAL: tarif harus 1-1000000." | Lolos |
 | 21 | Hapus motor tersedia | Hapus Vario | Terhapus, total 2 | Sesuai | Lolos |
 | 22 | Hapus motor disewa | NMAX sedang disewa | Ditolak | "GAGAL: motor sedang disewa, tidak bisa dihapus." | Lolos |
-| 23 | Hapus ketik 0 | Menu 7 lalu 0 | Kembali ke menu utama | Sesuai | Lolos |
+| 23 | Hapus ketik 0 | Menu 5, sub menu 2, lalu 0 | Kembali ke menu utama | Sesuai | Lolos |
 | 24 | Hapus nomor invalid | Nomor 99 | Ditolak | "GAGAL: motor tidak ditemukan." | Lolos |
 | 25 | Hapus semua, data kosong | Hapus 3 motor, buka semua menu | Pesan data kosong, tidak crash | Sesuai di Dashboard, Tabel, Hapus, Sewa | Lolos |
 | 26 | Laporan cocok manual | Sewa Beat 3 hari, NMAX 7 hari, denda Rp50.000 | Rp213.750 + Rp756.000 + Rp50.000 = Rp1.019.750 | Total pemasukan Rp1.019.750 | Lolos |

@@ -13,14 +13,13 @@ Menu program:
 2. Tabel Armada
 3. Sewa Motor
 4. Kembalikan Motor
-5. Tambah Motor
+5. Kelola Motor (Tambah dan Hapus Motor)
 6. Laporan
-7. Hapus Motor
 0. Keluar
 
 Data awal ada 3 motor contoh: Honda Beat, Yamaha NMAX, Honda Vario,
 semuanya Tersedia. Motor lain dan transaksi diisi lokal saat program
-berjalan, lewat menu Tambah Motor dan Sewa Motor. Tanggal hari
+berjalan, lewat menu Kelola Motor dan Sewa Motor. Tanggal hari
 ini diinput sekali di awal program. Setiap membuka menu, layar otomatis
 dibersihkan dulu. Setiap sewa berhasil, struknya otomatis
 juga dibuat jadi file PDF, namanya `struk-sewa-1.pdf` dan seterusnya
@@ -33,14 +32,14 @@ Tersedia dan Disewa.
 
 | Orang | Nama | Baris di `main.cpp` | Bagian kode | Bagian laporan |
 |---|---|---|---|---|
-| 1 |  | 1–193 dan 706–753 | Fondasi, data array, fungsi bantu, judul, menu utama, input tanggal | Pendahuluan dan latar belakang |
-| 2 |  | 194–314 | Dashboard | Perancangan dan flowchart |
-| 3 |  | 315–363 | Tabel Armada | Implementasi Dashboard dan Tabel |
-| 4 |  | 364–542 | Sewa Motor dan struk PDF | Implementasi Sewa, Kembali, Tambah, Hapus, Laporan |
-| 5 |  | 543–705 | Kembalikan, Tambah Motor, Hapus Motor, Laporan | Pengujian, kesimpulan, merapikan gabungan laporan |
+| 1 |  | 1–198 dan 689–729 | Fondasi, data array, fungsi bantu, judul, menu utama, input tanggal | Pendahuluan dan latar belakang |
+| 2 |  | 199–319 | Dashboard | Perancangan dan flowchart |
+| 3 |  | 320–368 | Tabel Armada | Implementasi Dashboard dan Tabel |
+| 4 |  | 369–547 | Sewa Motor dan struk PDF | Implementasi Sewa, Kembali, Tambah, Hapus, Laporan |
+| 5 |  | 548–688 | Kembalikan, Kelola Motor, Laporan | Pengujian, kesimpulan, merapikan gabungan laporan |
 
-Nomor baris mengikuti `main.cpp` versi sekarang, total 753 baris.
-Semua baris 1–753 terbagi habis ke lima orang, tidak ada yang dobel
+Nomor baris mengikuti `main.cpp` versi sekarang, total 729 baris.
+Semua baris 1–729 terbagi habis ke lima orang, tidak ada yang dobel
 dan tidak ada yang kosong.
 
 Pembagian isi laporan ini menyesuaikan format resmi dari Pak Majid.
@@ -51,7 +50,7 @@ yang sesuai.
 
 ## Orang 1 — Fondasi dan Menu Utama
 
-Baris: 1–193 dan 706–753
+Baris: 1–198 dan 689–729
 
 Nama:
 
@@ -87,7 +86,7 @@ Pertanyaan dosen yang mungkin muncul:
 - Kenapa tidak pakai struct? Materi semester ini array dan fungsi, jadi
   data satu motor disimpan di beberapa array dengan indeks yang sama.
 - Kenapa ada motor contoh? Biar pas ngetes tidak usah ngisi terus,
-  motor lain tetap diisi lewat menu Tambah Motor.
+  motor lain tetap diisi lewat menu Kelola Motor.
 - Kalau pengguna mengetik huruf di menu? `bacaAngka()` mengembalikan
   -1, masuk ke pilihan tidak valid, program tetap jalan.
 - Kapasitas datanya berapa? 50 motor dan 100 transaksi, dibatasi
@@ -99,7 +98,7 @@ Bagian laporan: pendahuluan dan latar belakang.
 
 ## Orang 2 — Dashboard
 
-Baris: 194–314
+Baris: 199–319
 
 Nama:
 
@@ -142,7 +141,7 @@ Bagian laporan: perancangan dan flowchart.
 
 ## Orang 3 — Tabel Armada
 
-Baris: 315–363
+Baris: 320–368
 
 Nama:
 
@@ -182,7 +181,7 @@ Bagian laporan: implementasi Dashboard dan Tabel.
 
 ## Orang 4 — Sewa Motor dan Struk PDF
 
-Baris: 364–542
+Baris: 369–547
 
 Nama:
 
@@ -196,7 +195,7 @@ Fungsi yang dijelaskan:
 Alur penjelasan:
 
 1. Program menampilkan motor yang statusnya Tersedia. Kalau tidak ada,
-   pengguna diarahkan ke menu Tambah Motor.
+   pengguna diarahkan ke menu Kelola Motor.
 2. Nomor motor dicek: harus ada dan tidak sedang disewa. Nama penyewa
    dan lama sewa juga divalidasi.
 3. Sewa selalu mulai hari ini, tanggalnya dari input di awal program.
@@ -230,17 +229,16 @@ Bagian laporan: implementasi Sewa, Kembali, Tambah, Hapus, dan Laporan.
 
 ---
 
-## Orang 5 — Kembalikan, Tambah Motor, Hapus Motor, dan Laporan
+## Orang 5 — Kembalikan, Kelola Motor, dan Laporan
 
-Baris: 543–705
+Baris: 548–688
 
 Nama:
 
 Fungsi yang dijelaskan:
 
 - `kembalikanMotor()`
-- `tambahMotor()`
-- `hapusMotor()`
+- `kelolaMotor()` (tambah dan hapus motor jadi satu)
 - `tampilLaporan()`
 
 Alur penjelasan:
@@ -249,7 +247,7 @@ Alur penjelasan:
    memilih nomor transaksi dan mengisi telat berapa hari. Denda
    Rp25.000 per hari telat, status motor kembali Tersedia, transaksi
    ditandai selesai.
-2. Tambah Motor meminta nama, plat, dan tarif dengan validasi. Kalau
+2. Kelola Motor membuka sub menu 1. Tambah Motor, 2. Hapus Motor, 0. Kembali. Tambah Motor meminta nama, plat, dan tarif dengan validasi. Kalau
    di nama motor pengguna mengetik 0, program langsung kembali ke
    menu utama tanpa menambah apa-apa. Plat tidak boleh sama dengan
    yang sudah terdaftar, dicek memakai perulangan dan perbandingan
