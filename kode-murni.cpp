@@ -1,10 +1,6 @@
-// final project alprog kelompok 5
-// program rental motor sederhana
-// pakai fungsi, array, perulangan, sama percabangan
 #include <iostream>
 using namespace std;
 
-// tanggal hari ini diisi pas program baru dibuka
 int hariIni;
 int bulanIni;
 int tahunIni;
@@ -15,20 +11,15 @@ int hariDalamBulan[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
 string bulanPendek[12] = {"Jan", "Feb", "Mar", "Apr", "Mei", "Jun",
     "Jul", "Agu", "Sep", "Okt", "Nov", "Des"};
 
-// data motor, nomor urutnya sama
-// jadi namaMotor[0] sama platMotor[0] itu motor yang sama
-// motor contoh biar nggak ngisi terus pas ngetes
 string namaMotor[50] = {"Honda Beat", "Yamaha NMAX", "Honda Vario"};
 string platMotor[50] = {"AB 1234 XY", "AB 5678 AB", "AB 9012 CD"};
 int tarifMotor[50] = {75000, 120000, 90000};
 string statusMotor[50] = {"Tersedia", "Tersedia", "Tersedia"};
 int jumlahMotor = 3;
 
-// data sewa juga kosong, nanti nambah sendiri kalau ada yang nyewa
 string namaPenyewa[100];
 int motorDisewa[100];
-// nama motornya disimpan juga di transaksi
-// biar riwayat laporan tetap benar kalau motornya dihapus
+
 string namaMotorDisewa[100];
 int lamaSewa[100];
 int tglSewa[100];
@@ -42,9 +33,6 @@ int denda[100];
 bool masihAktif[100];
 int jumlahTransaksi = 0;
 
-// ===== BAGIAN 1: FUNGSI BANTU SAMA MENU UTAMA =====
-
-// hitung panjang teksnya manual, dihitung satu-satu hurufnya
 int panjangTeks(string teks) {
     int jumlah = 0;
     while (teks[jumlah] != '\0') {
@@ -53,13 +41,10 @@ int panjangTeks(string teks) {
     return jumlah;
 }
 
-// cek panjang teksnya pas apa nggak, minimal 1 huruf
 bool panjangPas(string teks, int maks) {
     return panjangTeks(teks) >= 1 && panjangTeks(teks) <= maks;
 }
 
-// cetak teks terus ditambah spasi di belakangnya
-// biar kolom tabelnya lurus, lebarnya diatur sendiri
 void cetakRata(string teks, int lebar) {
     cout << teks;
     for (int i = panjangTeks(teks); i < lebar; i++) {
@@ -67,8 +52,6 @@ void cetakRata(string teks, int lebar) {
     }
 }
 
-// buat baca ketikan user, dibaca satu-satu hurufnya sampai enter
-// jadi nama yang ada spasinya tetap bisa, contoh Honda Beat
 string bacaTeks(string pesan) {
     string teks = "";
     char huruf;
@@ -85,8 +68,6 @@ string bacaTeks(string pesan) {
     return teks;
 }
 
-// buat baca angka, kalau user ngetik huruf hasilnya -1
-// jadi programnya nggak langsung error
 int bacaAngka(string pesan) {
     string teks = bacaTeks(pesan);
     int panjang = panjangTeks(teks);
@@ -103,8 +84,6 @@ int bacaAngka(string pesan) {
     return angka;
 }
 
-// ubah angka jadi teks manual
-// digitnya diambil satu-satu dari belakang, terus disusun lagi
 string angkaJadiTeks(long long angka) {
     if (angka == 0) {
         return "0";
@@ -118,8 +97,6 @@ string angkaJadiTeks(long long angka) {
     return teks;
 }
 
-// biar angka uangnya ada titiknya, contoh 100000 jadi Rp100.000
-// titiknya disisipkan manual sambil nyalin hurufnya satu-satu
 string rupiah(long long angka) {
     string teks = angkaJadiTeks(angka);
     string hasil = "";
@@ -134,8 +111,6 @@ string rupiah(long long angka) {
     return "Rp" + hasil;
 }
 
-// huruf besar diubah jadi huruf kecil semua
-// ini dipakai buat cek plat
 string hurufKecil(string teks) {
     int panjang = panjangTeks(teks);
     for (int i = 0; i < panjang; i++) {
@@ -146,9 +121,6 @@ string hurufKecil(string teks) {
     return teks;
 }
 
-// bersihin layar tiap buka menu
-// caranya cetak baris kosong banyak-banyak
-// jadi tulisan lama terdorong ke atas
 void bersihkanLayar() {
     for (int i = 0; i < 50; i++) {
         cout << "\n";
@@ -159,7 +131,6 @@ void garis() {
     cout << "================================================================================\n";
 }
 
-// judul di atas tiap menu
 void judulLayar(string judul) {
     bersihkanLayar();
     garis();
@@ -167,7 +138,6 @@ void judulLayar(string judul) {
     garis();
 }
 
-// judul besar di menu utama
 void tampilJudul() {
     cout << "██████╗ ███████╗███╗   ██╗████████╗ █████╗ ██╗\n";
     cout << "██╔══██╗██╔════╝████╗  ██║╚══██╔══╝██╔══██╗██║\n";
@@ -187,8 +157,6 @@ void tampilJudul() {
     cout << "============================================================\n";
 }
 
-// satu bulan itu berapa hari
-// februari kalau tahun kabisat jadi 29
 int jumlahHari(int bulan, int tahun) {
     if (bulan == 2 && tahun % 4 == 0) {
         return 29;
@@ -196,20 +164,14 @@ int jumlahHari(int bulan, int tahun) {
     return hariDalamBulan[bulan - 1];
 }
 
-// ===== BAGIAN 2: DASHBOARD =====
-
-// tanggal ditulis pendek aja, contohnya 25 Des 2026
 string tanggalSingkat(int tgl, int bln, int thn) {
     return angkaJadiTeks(tgl) + " " + bulanPendek[bln - 1] + " " + angkaJadiTeks(thn);
 }
 
-// tanggal diubah jadi satu angka biar gampang dibandingin
-// contoh 27 desember 2026 jadi 20261227
 int kodeTanggal(int tgl, int bln, int thn) {
     return thn * 10000 + bln * 100 + tgl;
 }
 
-// hitung ada berapa motor yang statusnya sama
 int hitungStatus(string status) {
     int jumlah = 0;
     for (int i = 0; i < jumlahMotor; i++) {
@@ -220,7 +182,6 @@ int hitungStatus(string status) {
     return jumlah;
 }
 
-// jumlah semua uang yang masuk, dari sewa ditambah denda
 long long hitungPemasukan() {
     long long total = 0;
     for (int i = 0; i < jumlahTransaksi; i++) {
@@ -229,7 +190,6 @@ long long hitungPemasukan() {
     return total;
 }
 
-// ini buat nampilin dashboard
 void tampilDashboard() {
     judulLayar("DASHBOARD");
     cout << "  Hari ini: " << hariIni << " " << namaBulan[bulanIni - 1] << " " << tahunIni << "\n\n";
@@ -250,7 +210,6 @@ void tampilDashboard() {
     }
     cout << "\n";
 
-    // cek ada jadwal apa aja hari ini
     cout << "  JADWAL HARI INI\n";
     int adaJadwal = 0;
     for (int i = 0; i < jumlahTransaksi; i++) {
@@ -265,7 +224,7 @@ void tampilDashboard() {
     }
 
     cout << "\n  JADWAL KEMBALI TERDEKAT\n";
-    // ambil transaksi yang masih jalan, terus diurutkan pakai bubble sort
+
     int urutan[100];
     int tampil = 0;
     for (int i = 0; i < jumlahTransaksi; i++) {
@@ -294,7 +253,6 @@ void tampilDashboard() {
         cout << "  (tidak ada motor yang disewa)\n";
     }
 
-    // gambar batang ketersediaan motornya
     cout << "\n  KETERSEDIAAN ARMADA\n";
     string daftarStatus[2] = {"Tersedia", "Disewa"};
     for (int k = 0; k < 2; k++) {
@@ -317,10 +275,6 @@ void tampilDashboard() {
     garis();
 }
 
-// ===== BAGIAN 3: TABEL ARMADA =====
-
-// cari motor ini lagi disewa siapa
-// kalau nggak ada yang nyewa hasilnya -1
 int cariTransaksiAktif(int motor) {
     for (int i = 0; i < jumlahTransaksi; i++) {
         if (masihAktif[i] && motorDisewa[i] == motor) {
@@ -330,7 +284,6 @@ int cariTransaksiAktif(int motor) {
     return -1;
 }
 
-// tabelnya langsung nampilin semua motor
 void tampilTabel() {
     judulLayar("TABEL ARMADA");
     cout << "  ";
@@ -366,14 +319,11 @@ void tampilTabel() {
     cout << "  Total " << jumlahMotor << " motor\n";
 }
 
-// ===== BAGIAN 4: SEWA MOTOR =====
-
-// hitung tanggal kembali dari tanggal sewa ditambah lama sewa
 void hitungTanggalKembali(int t) {
     int tgl = tglSewa[t] + lamaSewa[t];
     int bln = blnSewa[t];
     int thn = thnSewa[t];
-    // kalau lewat akhir bulan, dikurangin terus sampai pas
+
     while (tgl > jumlahHari(bln, thn)) {
         tgl = tgl - jumlahHari(bln, thn);
         bln++;
@@ -387,7 +337,6 @@ void hitungTanggalKembali(int t) {
     thnKembali[t] = thn;
 }
 
-// diskonnya, sewa 3 hari dapat 5 persen, 7 hari dapat 10 persen
 int persenDiskon(int lama) {
     if (lama >= 7) {
         return 10;
@@ -398,19 +347,15 @@ int persenDiskon(int lama) {
     return 0;
 }
 
-// fungsi membuat PDF ukuran struk
-// caranya browser dibuka tanpa tampilan, terus dicetak jadi PDF
-// ini satu-satunya tempat system dan c_str dipakai, ngikutin contohnya
 void buatPDF(string nama, string hasil) {
     string struk;
     string perintah;
 
-    // mengatur ukuran struk
     struk = "<style>@page{size:80mm 100mm;margin:5mm;}pre{font-size:12px;margin:0;}</style>";
     struk += "<pre>" + hasil + "</pre>";
 
 #ifdef _WIN32
-    // di windows pakai microsoft edge
+
     perintah = "\"\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" "
                "--headless "
                "--user-data-dir=\"%TEMP%\\EdgePDF\" "
@@ -419,8 +364,7 @@ void buatPDF(string nama, string hasil) {
                "\"data:text/html," + struk + "\""
                " >nul 2>&1\"";
 #else
-    // di linux pakai browser yang ada, dicoba satu-satu
-    // timeout biar program nggak nyangkut kalau browsernya macet
+
     perintah = "timeout 20 chromium --headless --disable-gpu --no-sandbox "
                "--user-data-dir=/tmp/RentalPDF --no-pdf-header-footer "
                "--print-to-pdf=\"" + nama + "\" "
@@ -444,7 +388,6 @@ void buatPDF(string nama, string hasil) {
     }
 }
 
-// isi struk sewanya disusun di sini, terus dibuat jadi PDF
 void cetakStrukPDF(int t, int subtotal, int potongan) {
     string hasil;
     hasil = "========================<br>";
@@ -465,18 +408,16 @@ void cetakStrukPDF(int t, int subtotal, int potongan) {
     hasil += "========================<br>";
     hasil += "       TERIMA KASIH<br>";
 
-    // nama filenya ngikutin nomor transaksi
     buatPDF("struk-sewa-" + angkaJadiTeks(t + 1) + ".pdf", hasil);
 }
 
-// menu buat nyewa motor
 void sewaMotor() {
     judulLayar("SEWA MOTOR");
     if (jumlahTransaksi >= 100) {
         cout << "  GAGAL: data transaksi penuh.\n";
         return;
     }
-    // cek dulu ada motor yang bisa disewa apa nggak
+
     if (hitungStatus("Tersedia") == 0) {
         cout << "  Belum ada motor yang tersedia.\n";
         cout << "  Tambah motor dulu lewat menu 5. Kelola Motor.\n";
@@ -513,13 +454,12 @@ void sewaMotor() {
     int persen = persenDiskon(lama);
     int potongan = subtotal * persen / 100;
 
-    // simpan data sewanya ke array
     int t = jumlahTransaksi;
     namaPenyewa[t] = penyewa;
     motorDisewa[t] = motor;
     namaMotorDisewa[t] = namaMotor[motor];
     lamaSewa[t] = lama;
-    // sewanya mulai hari ini
+
     tglSewa[t] = hariIni;
     blnSewa[t] = bulanIni;
     thnSewa[t] = tahunIni;
@@ -530,7 +470,6 @@ void sewaMotor() {
     statusMotor[motor] = "Disewa";
     jumlahTransaksi++;
 
-    // cetak struknya
     garis();
     cout << "  STRUK SEWA #" << t + 1 << "\n";
     cout << "  Motor    : " << namaMotor[motor] << " (" << platMotor[motor] << ")\n";
@@ -541,13 +480,10 @@ void sewaMotor() {
     cout << "  Diskon   : " << persen << "% (-" << rupiah(potongan) << ")\n";
     cout << "  TOTAL    : " << rupiah(totalBayar[t]) << "\n";
     garis();
-    // struknya sekalian dibuat jadi PDF
+
     cetakStrukPDF(t, subtotal, potongan);
 }
 
-// ===== BAGIAN 5: KEMBALIKAN, KELOLA MOTOR, LAPORAN =====
-
-// menu buat ngembaliin motor
 void kembalikanMotor() {
     judulLayar("KEMBALIKAN MOTOR");
     int adaAktif = 0;
@@ -580,14 +516,13 @@ void kembalikanMotor() {
         cout << "  GAGAL: hari telat tidak valid.\n";
         return;
     }
-    // dendanya 25 ribu per hari telat
+
     denda[t] = telat * 25000;
     masihAktif[t] = false;
     statusMotor[motorDisewa[t]] = "Tersedia";
     cout << "  BERHASIL: " << namaMotor[motorDisewa[t]] << " kembali. Denda " << rupiah(denda[t]) << "\n";
 }
 
-// menu kelola motor, isinya tambah sama hapus motor jadi satu
 void kelolaMotor() {
     judulLayar("KELOLA MOTOR");
     cout << "  1. Tambah Motor\n  2. Hapus Motor\n  0. Kembali\n";
@@ -597,14 +532,14 @@ void kelolaMotor() {
         return;
     }
     if (pilihan == 1) {
-        // tambah motor baru
+
         if (jumlahMotor >= 50) { cout << "  GAGAL: data motor penuh.\n"; return; }
         string nama = bacaTeks("  Nama motor (ketik 0 buat kembali) : ");
         if (nama == "0") { cout << "  Kembali ke menu utama.\n"; return; }
         if (!panjangPas(nama, 20)) { cout << "  GAGAL: nama harus 1-20 karakter.\n"; return; }
         string plat = bacaTeks("  Plat nomor : ");
         if (!panjangPas(plat, 12)) { cout << "  GAGAL: plat harus 1-12 karakter.\n"; return; }
-        // cek platnya sudah ada apa belum
+
         for (int i = 0; i < jumlahMotor; i++) {
             if (hurufKecil(platMotor[i]) == hurufKecil(plat)) { cout << "  GAGAL: plat sudah terdaftar.\n"; return; }
         }
@@ -617,7 +552,7 @@ void kelolaMotor() {
         jumlahMotor++;
         cout << "  BERHASIL: motor tersimpan dengan ID " << jumlahMotor << ".\n";
     } else if (pilihan == 2) {
-        // hapus motor dari data
+
         if (jumlahMotor == 0) { cout << "  Belum ada data motor yang bisa dihapus.\n"; return; }
         for (int i = 0; i < jumlahMotor; i++) {
             cout << "  " << i + 1 << ". ";
@@ -631,7 +566,7 @@ void kelolaMotor() {
         if (motor < 0 || motor >= jumlahMotor) { cout << "  GAGAL: motor tidak ditemukan.\n"; return; }
         if (statusMotor[motor] == "Disewa") { cout << "  GAGAL: motor sedang disewa, tidak bisa dihapus.\n"; return; }
         string namaDihapus = namaMotor[motor];
-        // motor di bawahnya digeser naik satu-satu
+
         for (int i = motor; i < jumlahMotor - 1; i++) {
             namaMotor[i] = namaMotor[i + 1];
             platMotor[i] = platMotor[i + 1];
@@ -639,8 +574,7 @@ void kelolaMotor() {
             statusMotor[i] = statusMotor[i + 1];
         }
         jumlahMotor--;
-        // nomor motor di transaksi lama ikut digeser
-        // biar tetap nunjuk motor yang sama
+
         for (int i = 0; i < jumlahTransaksi; i++) {
             if (motorDisewa[i] > motor) {
                 motorDisewa[i]--;
@@ -652,7 +586,6 @@ void kelolaMotor() {
     }
 }
 
-// menu laporan, isinya ringkasan sama riwayat sewa
 void tampilLaporan() {
     int aktif = 0;
     for (int i = 0; i < jumlahTransaksi; i++) {
@@ -686,10 +619,8 @@ void tampilLaporan() {
     garis();
 }
 
-// ===== MENU UTAMA =====
-
 int main() {
-    // tanya tanggal hari ini dulu
+
     bersihkanLayar();
     tampilJudul();
     cout << "Masukkan tanggal hari ini dulu.\n";
