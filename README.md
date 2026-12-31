@@ -8,9 +8,9 @@ perulangan, dan percabangan.
 
 Ada dua versi kode yang isinya sama persis, bedanya cuma komentar:
 
-- `main.cpp` — versi kode murni, komentar pendek gaya mahasiswa.
+- `MotorcycleRentalSystem.cpp` — versi kode murni, komentar pendek gaya mahasiswa.
   Ini yang dipakai buat presentasi dan pengumpulan.
-- `main-penjelasan.cpp` — versi dengan penjelasan detail tiap
+- `MotorcycleRentalSystem-Explained.cpp` — versi dengan penjelasan detail tiap
   bagian, buat bahan belajar dan persiapan menjawab pertanyaan dosen.
 
 `v1.cpp` adalah versi lama yang fiturnya lebih banyak,
@@ -22,8 +22,8 @@ struknya otomatis dibuat jadi PDF (`struk-sewa-1.pdf`, dan seterusnya).
 ## Compile dan jalankan
 
 ```sh
-g++ -std=c++17 -O2 -Wall -Wextra -o main main.cpp
-./main
+g++ -std=c++17 -O2 -Wall -Wextra -o MotorcycleRentalSystem MotorcycleRentalSystem.cpp
+./MotorcycleRentalSystem
 ```
 
 Menu: 1 Dashboard, 2 Tabel Armada, 3 Sewa Motor,
